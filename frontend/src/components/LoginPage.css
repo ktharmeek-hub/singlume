@@ -5,13 +5,15 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(
-    circle at top,
-    #32165e,
-    #090e1d 65%
-  );
-  font-family: Arial, sans-serif;
-  color: white;
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(46, 91, 73, 0.28),
+      transparent 60%
+    ),
+    #101c1a;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #f4f0e7;
 }
 
 .rr-login-page * {
@@ -21,30 +23,40 @@
 .rr-login-card {
   width: 100%;
   max-width: 440px;
-  padding: 36px;
-  background: #111a2d;
-  border: 1px solid #334155;
+  padding: 38px;
+  background: #18302a;
+  border: 1px solid #355047;
   border-radius: 20px;
-  box-shadow: 0 20px 60px #00000045;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
 .rr-login-back {
-  background: none;
+  background: transparent;
   border: none;
-  color: #c4b5fd;
+  color: #c7a66b;
   cursor: pointer;
   padding: 0;
   margin-bottom: 24px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.rr-login-back:hover {
+  color: #e0bf85;
 }
 
 .rr-login-card h1 {
   font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
   margin: 0 0 12px;
+  color: #f4f0e7;
 }
 
 .rr-login-description {
-  color: #94a3b8;
+  color: #b9c9c1;
   margin-bottom: 28px;
+  line-height: 1.65;
 }
 
 .rr-login-card form {
@@ -56,27 +68,36 @@
 .rr-login-card label {
   font-size: 14px;
   font-weight: 600;
+  color: #f4f0e7;
 }
 
 .rr-login-card input {
   width: 100%;
   padding: 14px;
-  border: 1px solid #334155;
+  border: 1px solid #355047;
   border-radius: 10px;
-  background: #090e1d;
-  color: #fff;
+  background: #101c1a;
+  color: #f4f0e7;
+  font-family: inherit;
   font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.rr-login-card input::placeholder {
+  color: #9fb1a7;
 }
 
 .rr-login-card input:focus {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid #c7a66b;
+  outline-offset: 2px;
+  border-color: #c7a66b;
 }
 
 .rr-login-error {
   padding: 12px;
-  border: 1px solid #ef4444;
+  border: 1px solid #b85454;
   border-radius: 10px;
-  background: #7f1d1d55;
+  background: rgba(127, 29, 29, 0.3);
   color: #fecaca;
   font-size: 14px;
 }
@@ -86,11 +107,20 @@
   padding: 14px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
-  color: #fff;
+  background: #c7a66b;
+  color: #101c1a;
+  font-family: inherit;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rr-login-submit:hover:not(:disabled) {
+  background: #e0bf85;
+  transform: translateY(-2px);
 }
 
 .rr-login-submit:disabled {
@@ -99,22 +129,42 @@
 }
 
 .rr-login-footer {
-  color: #94a3b8;
+  color: #b9c9c1;
   text-align: center;
   margin-top: 24px;
   font-size: 14px;
 }
 
 .rr-login-footer button {
-  color: #c4b5fd;
-  background: none;
+  color: #c7a66b;
+  background: transparent;
   border: none;
   cursor: pointer;
+  font-family: inherit;
   font-weight: 600;
+}
+
+.rr-login-footer button:hover {
+  color: #e0bf85;
+}
+
+.rr-login-page button:focus-visible {
+  outline: 2px solid #c7a66b;
+  outline-offset: 4px;
 }
 
 @media (max-width: 480px) {
   .rr-login-card {
-    padding: 26px 20px;
+    padding: 28px 22px;
+  }
+
+  .rr-login-card h1 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-login-page * {
+    transition: none;
   }
 }
