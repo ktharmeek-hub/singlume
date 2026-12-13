@@ -9,6 +9,7 @@ import { saveHistory } from "./services/historyApi";
 import KaraokeMaker from "./components/KaraokeMaker";
 import PracticeCoach from "./components/PracticeCoach";
 import OperationStatus from "./components/OperationStatus";
+import './SinglumeTheme.css'
 
 type Mode = "free" | "compare";
 
@@ -185,7 +186,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="singlume-studio min-h-screen">
 
       {/* Navigation */}
       <nav className="border-b border-white/10 bg-slate-950/90">

@@ -97,15 +97,11 @@ export default function LandingPage({
           </p>
 
           <button
-            className="rr-button rr-primary"
-            onClick={onGetStarted}
-          >
-            Get Started — Free
-          </button>
-
-          <p className="rr-small">
-            Free to use. No payment required.
-          </p>
+  className="rr-button rr-primary"
+  onClick={onGetStarted}
+>
+  Get Started
+</button>
 
           <div className="rr-wave" aria-hidden="true">
             {[24, 45, 70, 110, 65, 95, 140, 85, 115,

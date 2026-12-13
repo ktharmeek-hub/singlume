@@ -1,0 +1,117 @@
+
+/* Singlume — Singing Studio Theme */
+
+.singlume-studio {
+  --studio-bg: #101c1a;
+  --studio-surface: #18302a;
+  --studio-surface-hover: #203b33;
+  --studio-border: #355047;
+  --studio-accent: #c7a66b;
+  --studio-accent-hover: #e0bf85;
+  --studio-text: #f4f0e7;
+  --studio-muted: #b9c9c1;
+
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  min-height: 100vh;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+/* Main navigation */
+
+.singlume-studio nav {
+  background-color: var(--studio-bg);
+  border-color: var(--studio-border);
+}
+
+.singlume-studio nav a {
+  transition: color 0.2s ease;
+}
+
+.singlume-studio nav a:hover {
+  color: var(--studio-accent);
+}
+
+/* Main headings */
+
+.singlume-studio h1,
+.singlume-studio h2,
+.singlume-studio h3 {
+  letter-spacing: -0.4px;
+}
+
+/* Standard cards */
+
+.singlume-studio .bg-slate-900,
+.singlume-studio .bg-slate-800 {
+  background-color: var(--studio-surface);
+}
+
+.singlume-studio .border-white\/10 {
+  border-color: var(--studio-border);
+}
+
+/* Accent buttons */
+
+.singlume-studio .bg-violet-600 {
+  background-color: var(--studio-accent);
+  color: var(--studio-bg);
+}
+
+.singlume-studio .hover\:bg-violet-500:hover {
+  background-color: var(--studio-accent-hover);
+}
+
+/* Accent text */
+
+.singlume-studio .text-violet-400,
+.singlume-studio .text-violet-300,
+.singlume-studio .text-violet-200 {
+  color: var(--studio-accent);
+}
+
+/* Accent borders */
+
+.singlume-studio .border-violet-500,
+.singlume-studio .border-violet-400\/40 {
+  border-color: var(--studio-accent);
+}
+
+/* Soft accent surfaces */
+
+.singlume-studio .bg-violet-500\/10 {
+  background-color: rgba(199, 166, 107, 0.1);
+}
+
+/* Muted text */
+
+.singlume-studio .text-slate-400,
+.singlume-studio .text-slate-500 {
+  color: var(--studio-muted);
+}
+
+/* Inputs */
+
+.singlume-studio input[type="file"] {
+  border-color: var(--studio-border);
+  background-color: var(--studio-surface);
+  color: var(--studio-text);
+}
+
+.singlume-studio input[type="file"]::file-selector-button {
+  background-color: var(--studio-accent);
+  color: var(--studio-bg);
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+/* Accessibility */
+
+.singlume-studio button:focus-visible,
+.singlume-studio a:focus-visible,
+.singlume-studio input:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 3px;
+}

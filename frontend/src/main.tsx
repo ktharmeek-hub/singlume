@@ -149,9 +149,9 @@ function Root() {
           minHeight: '100vh',
           display: 'grid',
           placeItems: 'center',
-          background: '#090e1d',
-          color: '#ffffff',
-          fontFamily: 'Arial, sans-serif',
+          background: '#101c1a',
+color: '#f4f0e7',
+fontFamily: "'DM Sans', Arial, sans-serif",
         }}
       >
         <p role="status">
@@ -279,8 +279,9 @@ function Root() {
               <header
                 style={{
                   padding: '12px 22px',
-                  background: '#111a2d',
-                  color: '#ffffff',
+                  background: '#18302a',
+color: '#f4f0e7',
+borderBottom: '1px solid #355047',
                   display: 'flex',
                   flexWrap: 'wrap',
                   alignItems: 'center',
@@ -310,9 +311,9 @@ function Root() {
                     onClick={() => navigate('/dashboard')}
                     style={{
                       padding: '9px 16px',
-                      background: '#334155',
-                      color: '#ffffff',
-                      border: 0,
+                      background: '#203b33',
+color: '#f4f0e7',
+border: '1px solid #355047',
                       borderRadius: '8px',
                       cursor: 'pointer',
                     }}
@@ -343,8 +344,8 @@ function Root() {
                     disabled={loggingOut}
                     style={{
                       padding: '9px 16px',
-                      background: '#7c3aed',
-                      color: '#ffffff',
+                      background: '#c7a66b',
+color: '#101c1a',
                       border: 0,
                       borderRadius: '8px',
                       cursor: 'pointer',

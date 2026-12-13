@@ -1,98 +1,162 @@
 
+/* Singlume Dashboard — Forest Green & Champagne Gold */
+
 .rr-dashboard {
+  --dash-bg: #101c1a;
+  --dash-surface: #18302a;
+  --dash-surface-hover: #203b33;
+  --dash-border: #355047;
+  --dash-gold: #c7a66b;
+  --dash-gold-hover: #e0bf85;
+  --dash-text: #f4f0e7;
+  --dash-muted: #b9c9c1;
+
   min-height: 100vh;
-  background: #090e1d;
-  color: #f8fafc;
-  font-family: Arial, sans-serif;
+  background: var(--dash-bg);
+  color: var(--dash-text);
+  font-family: 'DM Sans', Arial, sans-serif;
 }
 
 .rr-dashboard * {
   box-sizing: border-box;
 }
 
+/* Dashboard header */
+
 .rr-dashboard-header {
   max-width: 1250px;
   margin: auto;
-  padding: 24px;
+  padding: 26px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  border-bottom: 1px solid var(--dash-border);
 }
 
 .rr-dashboard-brand {
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 800;
+  letter-spacing: -0.7px;
+  color: var(--dash-text);
 }
 
 .rr-dashboard-brand span {
-  color: #a78bfa;
+  color: var(--dash-gold);
 }
 
 .rr-dashboard-nav {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .rr-dashboard-nav button {
   padding: 11px 18px;
-  border: 1px solid #475569;
+  border: 1px solid var(--dash-border);
   border-radius: 10px;
   background: transparent;
-  color: #e2e8f0;
+  color: var(--dash-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rr-dashboard-nav button:hover {
+  background: var(--dash-surface);
+  border-color: var(--dash-gold);
 }
 
 .rr-dashboard-nav .rr-dashboard-logout {
-  background: #7c3aed;
-  border-color: #7c3aed;
-  color: white;
+  background: var(--dash-gold);
+  border-color: var(--dash-gold);
+  color: var(--dash-bg);
 }
+
+.rr-dashboard-nav .rr-dashboard-logout:hover {
+  background: var(--dash-gold-hover);
+  border-color: var(--dash-gold-hover);
+}
+
+/* Main container */
 
 .rr-dashboard-container {
   max-width: 1150px;
   margin: auto;
-  padding: 25px 24px 70px;
+  padding: 30px 24px 75px;
 }
+
+/* Hero section */
 
 .rr-dashboard-hero {
   padding: 65px 45px;
   border-radius: 24px;
   background:
-    radial-gradient(circle at right top, #6d28d955, transparent 60%),
-    linear-gradient(135deg, #1e1640, #111a2d);
-  border: 1px solid #51358b;
+    radial-gradient(
+      circle at right top,
+      rgba(199, 166, 107, 0.12),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #214338,
+      #18302a
+    );
+  border: 1px solid var(--dash-border);
 }
 
 .rr-dashboard-eyebrow {
   font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: #c4b5fd;
+  letter-spacing: 2.5px;
+  font-weight: 800;
+  color: var(--dash-gold);
 }
 
 .rr-dashboard-hero h1 {
   font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1px;
   margin: 20px 0;
   line-height: 1.2;
+  color: var(--dash-text);
 }
 
 .rr-dashboard-hero p {
-  color: #cbd5e1;
-  line-height: 1.7;
+  color: var(--dash-muted);
+  line-height: 1.75;
   max-width: 600px;
 }
 
+/* Primary CTA */
+
 .rr-dashboard-primary {
   margin-top: 22px;
-  padding: 15px 23px;
+  padding: 15px 25px;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
-  color: white;
+  border-radius: 11px;
+  background: var(--dash-gold);
+  color: var(--dash-bg);
+  font-family: inherit;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
+
+.rr-dashboard-primary:hover {
+  background: var(--dash-gold-hover);
+  transform: translateY(-2px);
+}
+
+/* Account and tools */
 
 .rr-dashboard-account,
 .rr-dashboard-tools {
@@ -101,31 +165,41 @@
 
 .rr-dashboard-section-heading h2 {
   font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
   margin: 0 0 9px;
+  color: var(--dash-text);
 }
 
 .rr-dashboard-section-heading p {
-  color: #94a3b8;
+  color: var(--dash-muted);
   margin: 0 0 25px;
+  line-height: 1.6;
 }
+
+/* Account cards */
 
 .rr-dashboard-account-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .rr-dashboard-info,
 .rr-dashboard-tool-card {
-  background: #111a2d;
-  border: 1px solid #263249;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
   border-radius: 16px;
-  padding: 25px;
+  padding: 26px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .rr-dashboard-info span {
   display: block;
-  color: #94a3b8;
+  color: var(--dash-muted);
   font-size: 13px;
   margin-bottom: 12px;
 }
@@ -134,11 +208,14 @@
   display: block;
   overflow-wrap: anywhere;
   font-size: 17px;
+  color: var(--dash-text);
 }
+
+/* Tool grid */
 
 .rr-dashboard-tool-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -148,61 +225,99 @@
   gap: 13px;
 }
 
+.rr-dashboard-tool-card:hover {
+  background: var(--dash-surface-hover);
+  border-color: var(--dash-gold);
+  transform: translateY(-3px);
+}
+
 .rr-dashboard-icon {
   font-size: 32px;
 }
 
 .rr-dashboard-tool-card h3 {
   font-size: 20px;
+  font-weight: 700;
   margin: 0;
+  color: var(--dash-text);
 }
 
 .rr-dashboard-tool-card p {
-  color: #94a3b8;
+  color: var(--dash-muted);
   line-height: 1.7;
   font-size: 14px;
   flex: 1;
+  margin: 0;
 }
 
+/* Tool action buttons */
+
 .rr-dashboard-tool-card button {
-  background: #7c3aed22;
-  border: 1px solid #8b5cf6;
+  background: rgba(199, 166, 107, 0.1);
+  border: 1px solid rgba(199, 166, 107, 0.65);
   border-radius: 10px;
   padding: 12px;
   text-align: left;
-  color: #ddd6fe;
-  font-weight: 600;
+  color: var(--dash-gold-hover);
+  font-family: inherit;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .rr-dashboard-tool-card button:hover {
-  background: #7c3aed44;
+  background: rgba(199, 166, 107, 0.2);
+  border-color: var(--dash-gold-hover);
 }
+
+/* Information note */
 
 .rr-dashboard-note {
   margin-top: 45px;
-  padding: 25px;
+  padding: 27px;
   border-radius: 16px;
-  background: #161e32;
-  border: 1px solid #334155;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
 }
 
 .rr-dashboard-note h2 {
   font-size: 21px;
-  margin-bottom: 12px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--dash-text);
 }
 
 .rr-dashboard-note p {
-  color: #94a3b8;
-  line-height: 1.7;
+  color: var(--dash-muted);
+  line-height: 1.75;
+  margin: 0;
 }
 
+/* Footer */
+
 .rr-dashboard-footer {
-  padding: 30px 15px;
+  padding: 32px 15px;
   text-align: center;
   font-size: 13px;
-  color: #64748b;
+  color: var(--dash-muted);
+  border-top: 1px solid var(--dash-border);
 }
+
+/* Keyboard accessibility */
+
+.rr-dashboard button:focus-visible {
+  outline: 2px solid var(--dash-gold);
+  outline-offset: 3px;
+}
+
+.rr-dashboard button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tablet and mobile */
 
 @media (max-width: 768px) {
   .rr-dashboard-header {
@@ -210,12 +325,61 @@
     text-align: center;
   }
 
+  .rr-dashboard-nav {
+    justify-content: center;
+  }
+
   .rr-dashboard-hero {
-    padding: 38px 24px;
+    padding: 40px 25px;
   }
 
   .rr-dashboard-account-grid,
   .rr-dashboard-tool-grid {
     grid-template-columns: 1fr;
+  }
+
+  .rr-dashboard-account,
+  .rr-dashboard-tools {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .rr-dashboard-container {
+    padding: 20px 16px 55px;
+  }
+
+  .rr-dashboard-header {
+    padding: 22px 16px;
+  }
+
+  .rr-dashboard-nav {
+    gap: 9px;
+  }
+
+  .rr-dashboard-nav button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .rr-dashboard-hero {
+    padding: 32px 20px;
+  }
+
+  .rr-dashboard-section-heading h2 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-dashboard button,
+  .rr-dashboard-tool-card,
+  .rr-dashboard-info {
+    transition: none;
+  }
+
+  .rr-dashboard-primary:hover,
+  .rr-dashboard-tool-card:hover {
+    transform: none;
   }
 }
