@@ -168,3 +168,24 @@
     transition: none;
   }
 }
+
+/* Password recovery links */
+
+.rr-login-card > a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #c7a66b;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rr-login-card > a:hover {
+  color: #e0bf85;
+  text-decoration: underline;
+}
+
+.rr-login-card > a:focus-visible {
+  outline: 2px solid #c7a66b;
+  outline-offset: 4px;
+}

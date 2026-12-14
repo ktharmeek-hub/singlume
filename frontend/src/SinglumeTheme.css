@@ -115,3 +115,194 @@
   outline: 2px solid var(--studio-accent);
   outline-offset: 3px;
 }
+
+
+/* ==================================================
+   Singlume — Shared Application UI Refinements
+   ================================================== */
+
+/* Main application background */
+
+.singlume-studio.bg-slate-950,
+.singlume-studio .bg-slate-950 {
+  background-color: #101c1a;
+}
+
+.singlume-studio .bg-slate-900,
+.singlume-studio .bg-slate-900\/50,
+.singlume-studio .bg-slate-900\/75,
+.singlume-studio .bg-slate-900\/90,
+.singlume-studio .bg-slate-800 {
+  background-color: #18302a;
+}
+
+/* Text colours */
+
+.singlume-studio .text-white,
+.singlume-studio .text-slate-100,
+.singlume-studio .text-slate-200 {
+  color: #f4f0e7;
+}
+
+.singlume-studio .text-slate-300,
+.singlume-studio .text-slate-400,
+.singlume-studio .text-slate-500 {
+  color: #b9c9c1;
+}
+
+/* Borders */
+
+.singlume-studio .border-white\/10,
+.singlume-studio .border-white\/15,
+.singlume-studio .border-white\/20 {
+  border-color: #355047;
+}
+
+/* Primary action buttons */
+
+.singlume-studio button.bg-violet-600,
+.singlume-studio a.bg-violet-600 {
+  background-color: #c7a66b;
+  color: #101c1a;
+}
+
+.singlume-studio button.bg-violet-600:hover,
+.singlume-studio a.bg-violet-600:hover {
+  background-color: #e0bf85;
+}
+
+/* Gold accents */
+
+.singlume-studio .text-violet-200,
+.singlume-studio .text-violet-300,
+.singlume-studio .text-violet-400,
+.singlume-studio .text-violet-500 {
+  color: #c7a66b;
+}
+
+.singlume-studio .border-violet-500,
+.singlume-studio .border-violet-500\/30,
+.singlume-studio .border-violet-400\/40,
+.singlume-studio .border-violet-400\/50 {
+  border-color: #c7a66b;
+}
+
+/* Gold tinted cards and selections */
+
+.singlume-studio .bg-violet-500\/10,
+.singlume-studio .bg-violet-500\/15,
+.singlume-studio .bg-violet-500\/20,
+.singlume-studio .bg-violet-600\/10 {
+  background-color: rgba(199, 166, 107, 0.12);
+}
+
+/* Input field refinement */
+
+.singlume-studio input:not([type="checkbox"]):not([type="radio"]),
+.singlume-studio select,
+.singlume-studio textarea {
+  border-color: #355047;
+}
+
+.singlume-studio input:focus-visible,
+.singlume-studio select:focus-visible,
+.singlume-studio textarea:focus-visible {
+  outline: 2px solid #c7a66b;
+  outline-offset: 2px;
+}
+
+/* Secondary button interaction */
+
+.singlume-studio button {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.singlume-studio button:focus-visible,
+.singlume-studio a:focus-visible {
+  outline: 2px solid #c7a66b;
+  outline-offset: 3px;
+}
+
+/* Responsive audio players */
+
+.singlume-studio audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  accent-color: #c7a66b;
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .singlume-studio button {
+    transition: none;
+  }
+}
+
+
+/* ============================================
+   Final Singlume Colour Alignment
+   ============================================ */
+
+/* Gold backgrounds */
+
+.singlume-studio .bg-amber-500,
+.singlume-studio .bg-amber-400 {
+  background-color: #c7a66b;
+  color: #101c1a;
+}
+
+/* Gold hover states */
+
+.singlume-studio .hover\:bg-amber-400:hover,
+.singlume-studio .hover\:bg-amber-300:hover {
+  background-color: #e0bf85;
+}
+
+/* Gold text accents */
+
+.singlume-studio .text-amber-100,
+.singlume-studio .text-amber-200,
+.singlume-studio .text-amber-300 {
+  color: #e0bf85;
+}
+
+/* Gold borders */
+
+.singlume-studio .border-amber-300,
+.singlume-studio .border-amber-400 {
+  border-color: #c7a66b;
+}
+
+/* Transparent gold backgrounds */
+
+.singlume-studio .bg-amber-400\/10,
+.singlume-studio .bg-amber-400\/15,
+.singlume-studio .bg-amber-400\/20 {
+  background-color: rgba(199, 166, 107, 0.12);
+}
+
+/* Radio and checkbox accent */
+
+.singlume-studio .accent-amber-400 {
+  accent-color: #c7a66b;
+}
+
+/* Readable text on gold buttons */
+
+.singlume-studio button.bg-amber-500,
+.singlume-studio button.bg-amber-400 {
+  color: #101c1a;
+}
+
+/* Consistent keyboard focus indicators */
+
+.singlume-studio button:focus-visible,
+.singlume-studio input:focus-visible,
+.singlume-studio a:focus-visible {
+  outline-color: #c7a66b;
+}

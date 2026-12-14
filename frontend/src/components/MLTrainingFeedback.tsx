@@ -98,10 +98,10 @@ const response = await fetch(`${API_BASE}/ml-feedback`, {
   }
 
   return (
-    <section aria-labelledby="training-feedback-heading" className="mt-8 rounded-2xl border border-violet-400/20 bg-slate-900/80 p-5 shadow-lg shadow-black/10 sm:p-7">
+    <section aria-labelledby="training-feedback-heading" className="mt-8 rounded-2xl border border-amber-300/20 bg-slate-900/80 p-5 shadow-lg shadow-black/10 sm:p-7">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-violet-300">Optional · ML research</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-amber-200">Optional · ML research</p>
           <h3 id="training-feedback-heading" className="mt-2 text-xl font-bold text-white">Help train our practice model</h3>
           <p className="mt-2 text-sm leading-6 text-slate-300">
             Listen to the recording yourself, then label whether pitch-control practice is a priority. Your choice saves numeric pitch features to the local training dataset — not the raw audio.
@@ -109,7 +109,7 @@ const response = await fetch(`${API_BASE}/ml-feedback`, {
           {singingFilename && <p className="mt-2 break-all text-xs text-slate-400">Recording: {singingFilename}</p>}
         </div>
         {stats && <div className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm text-white">
-          <span className="block text-lg font-bold text-violet-200">{stats.total} / {stats.target ?? 30}</span>
+          <span className="block text-lg font-bold text-amber-100">{stats.total} / {stats.target ?? 30}</span>
           <span className="text-xs text-slate-400">reviewed samples</span>
           <span className="mt-1 block text-xs text-slate-400">Label 0: {stats.label_0} · Label 1: {stats.label_1}</span>
         </div>}
@@ -123,8 +123,8 @@ const response = await fetch(`${API_BASE}/ml-feedback`, {
               <input type="radio" name="pitch-review" checked={label === "0"} onChange={() => setLabel("0")} className="mt-1 accent-emerald-500" />
               <span className="text-sm text-slate-200"><strong className="block text-white">Label 0</strong>No immediate pitch-control practice priority</span>
             </label>
-            <label className={`flex cursor-pointer gap-3 rounded-xl border p-4 transition ${label === "1" ? "border-violet-400 bg-violet-500/10" : "border-white/15 bg-white/5 hover:border-white/30"}`}>
-              <input type="radio" name="pitch-review" checked={label === "1"} onChange={() => setLabel("1")} className="mt-1 accent-violet-500" />
+            <label className={`flex cursor-pointer gap-3 rounded-xl border p-4 transition ${label === "1" ? "border-amber-300 bg-amber-400/10" : "border-white/15 bg-white/5 hover:border-white/30"}`}>
+              <input type="radio" name="pitch-review" checked={label === "1"} onChange={() => setLabel("1")} className="mt-1 accent-amber-400" />
               <span className="text-sm text-slate-200"><strong className="block text-white">Label 1</strong>Needs additional pitch-control practice</span>
             </label>
           </div>
@@ -132,14 +132,14 @@ const response = await fetch(`${API_BASE}/ml-feedback`, {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm text-slate-300">Anonymous singer ID
-            <input value={singerId} onChange={(e) => setSingerId(e.target.value)} maxLength={64} required disabled={saving || saved} className="mt-1 block w-full rounded-lg border border-white/20 bg-slate-950 px-3 py-2 text-white outline-none focus:border-violet-400" placeholder="singer001" />
+            <input value={singerId} onChange={(e) => setSingerId(e.target.value)} maxLength={64} required disabled={saving || saved} className="mt-1 block w-full rounded-lg border border-white/20 bg-slate-950 px-3 py-2 text-white outline-none focus:border-amber-300" placeholder="singer001" />
           </label>
           <label className="block text-sm text-slate-300">Song/passage ID
-            <input value={songId} onChange={(e) => setSongId(e.target.value)} maxLength={64} required disabled={saving || saved} className="mt-1 block w-full rounded-lg border border-white/20 bg-slate-950 px-3 py-2 text-white outline-none focus:border-violet-400" placeholder="song001" />
+            <input value={songId} onChange={(e) => setSongId(e.target.value)} maxLength={64} required disabled={saving || saved} className="mt-1 block w-full rounded-lg border border-white/20 bg-slate-950 px-3 py-2 text-white outline-none focus:border-amber-300" placeholder="song001" />
           </label>
         </div>
         <p className="text-xs leading-5 text-slate-400">Use the same singer ID for the same singer and a different ID for a different singer. Human labels are not automatically determined by the AI graph.</p>
-        <button type="submit" disabled={!label || saving || saved} className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" disabled={!label || saving || saved} className="rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50">
           {saving ? "Saving…" : saved ? "Saved to training dataset" : "Save Training Sample"}
         </button>
         {message && <p role="status" className="text-sm text-emerald-300">{message}</p>}

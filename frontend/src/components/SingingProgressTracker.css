@@ -2,10 +2,10 @@
 .rr-progress {
   margin-top: 45px;
   padding: 30px;
-  border: 1px solid #334155;
+  border: 1px solid #355047;
   border-radius: 20px;
-  background: #111a2d;
-  color: #f8fafc;
+  background: #18302a;
+  color: #f4f0e7;
 }
 
 .rr-progress-heading {
@@ -18,7 +18,7 @@
 }
 
 .rr-progress-eyebrow {
-  color: #c4b5fd;
+  color: #e0bf85;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -32,16 +32,16 @@
 .rr-progress-heading p,
 .rr-progress-activity p,
 .rr-progress-footnote {
-  color: #94a3b8;
+  color: #b9c9c1;
   line-height: 1.6;
 }
 
 .rr-progress-heading button {
   padding: 11px 16px;
-  border: 1px solid #8b5cf6;
+  border: 1px solid #c7a66b;
   border-radius: 10px;
-  background: #7c3aed22;
-  color: #ddd6fe;
+  background: #c7a66b22;
+  color: #f4f0e7;
   font-weight: 600;
   cursor: pointer;
 }
@@ -74,7 +74,7 @@
   display: block;
   margin: 14px 0;
   font-size: 30px;
-  color: #c4b5fd;
+  color: #e0bf85;
 }
 
 .rr-progress-activity {
@@ -105,7 +105,7 @@
 
 .rr-progress-count,
 .rr-progress-day-label {
-  color: #cbd5e1;
+  color: #d6e0d9;
   font-size: 12px;
 }
 
@@ -122,15 +122,15 @@
   width: 65%;
   max-width: 48px;
   border-radius: 8px 8px 2px 2px;
-  background: linear-gradient(#a78bfa, #6d28d9);
+  background: linear-gradient(#c7a66b, #6d28d9);
 }
 
 .rr-progress-empty {
   padding: 25px;
   text-align: center;
-  border: 1px dashed #475569;
+  border: 1px dashed #527064;
   border-radius: 12px;
-  color: #cbd5e1;
+  color: #d6e0d9;
 }
 
 .rr-progress-error {

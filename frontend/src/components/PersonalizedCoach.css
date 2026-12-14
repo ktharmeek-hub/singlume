@@ -4,8 +4,8 @@
   padding: 30px;
   border: 1px solid #374151;
   border-radius: 20px;
-  background: #111a2d;
-  color: #f8fafc;
+  background: #18302a;
+  color: #f4f0e7;
 }
 
 .rr-coach-header {
@@ -18,7 +18,7 @@
 }
 
 .rr-coach-label {
-  color: #c4b5fd;
+  color: #e0bf85;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -30,22 +30,22 @@
 }
 
 .rr-coach-header p {
-  color: #94a3b8;
+  color: #b9c9c1;
   line-height: 1.6;
 }
 
 .rr-coach-refresh {
   padding: 11px 18px;
-  border: 1px solid #8b5cf6;
+  border: 1px solid #c7a66b;
   border-radius: 10px;
-  background: #7c3aed33;
-  color: #ddd6fe;
+  background: #c7a66b33;
+  color: #f4f0e7;
   font-weight: 600;
   cursor: pointer;
 }
 
 .rr-coach-refresh:hover {
-  background: #7c3aed55;
+  background: #c7a66b55;
 }
 
 .rr-coach-refresh:disabled {
@@ -70,14 +70,14 @@
 .rr-coach-overview-item span {
   display: block;
   margin-bottom: 12px;
-  color: #94a3b8;
+  color: #b9c9c1;
   font-size: 13px;
 }
 
 .rr-coach-overview-item strong {
   display: block;
   font-size: 24px;
-  color: #c4b5fd;
+  color: #e0bf85;
 }
 
 .rr-coach-subtitle {
@@ -106,7 +106,7 @@
 }
 
 .rr-coach-number {
-  color: #a78bfa;
+  color: #c7a66b;
   font-size: 25px;
   font-weight: 700;
 }
@@ -114,8 +114,8 @@
 .rr-coach-tag {
   padding: 6px 10px;
   border-radius: 20px;
-  background: #7c3aed33;
-  color: #c4b5fd;
+  background: #c7a66b33;
+  color: #e0bf85;
   font-size: 11px;
   font-weight: 700;
 }
@@ -123,7 +123,7 @@
 .rr-coach-card h4 {
   margin: 0 0 20px;
   font-size: 19px;
-  color: #f8fafc;
+  color: #f4f0e7;
 }
 
 .rr-coach-reason,
@@ -134,13 +134,13 @@
 .rr-coach-reason strong,
 .rr-coach-exercise strong {
   font-size: 13px;
-  color: #ddd6fe;
+  color: #f4f0e7;
 }
 
 .rr-coach-reason p,
 .rr-coach-exercise p {
   margin-top: 8px;
-  color: #cbd5e1;
+  color: #d6e0d9;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -154,14 +154,14 @@
 .rr-coach-footer {
   margin-top: 24px;
   padding: 14px 18px;
-  border-left: 3px solid #a78bfa;
+  border-left: 3px solid #c7a66b;
   background: #1b2540;
   border-radius: 8px;
 }
 
 .rr-coach-footer p {
   margin: 0;
-  color: #cbd5e1;
+  color: #d6e0d9;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -169,7 +169,7 @@
 .rr-coach-message {
   padding: 24px;
   text-align: center;
-  color: #c4b5fd;
+  color: #e0bf85;
 }
 
 .rr-coach-error {

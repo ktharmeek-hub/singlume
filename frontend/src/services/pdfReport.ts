@@ -440,6 +440,6 @@ export function downloadAnalysisReport(
   }
 
   doc.save(
-    `RehearsalRadar_Report_${entry.id}.pdf`
+    `Singlume_Report_${entry.id}.pdf`
   )
 }

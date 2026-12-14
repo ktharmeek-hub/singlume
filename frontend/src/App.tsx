@@ -73,7 +73,7 @@ function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `rehearsalradar-${mode}-${Date.now()}.json`;
+    link.download = `singlume-${mode}-${Date.now()}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -193,11 +193,11 @@ function App() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-4 sm:flex-row sm:px-6 sm:py-5">
 
           <a href="#" className="flex items-center gap-3">
-            <div className="rounded-xl bg-violet-600 px-3 py-2 text-xl">
+            <div className="rounded-xl bg-amber-500 px-3 py-2 text-xl">
               ♫
             </div>
             <span className="text-xl font-bold">
-              Rehearsal<span className="text-violet-400">Radar</span>
+              Sing<span className="text-amber-300">lume</span>
             </span>
           </a>
 
@@ -205,7 +205,7 @@ function App() {
             <a href="#features" className="text-slate-300 hover:text-white">
               Features
             </a>
-            <a href="#studio" className="rounded-lg bg-violet-600 px-4 py-2 font-medium hover:bg-violet-500">
+            <a href="#studio" className="rounded-lg bg-amber-500 px-4 py-2 font-medium hover:bg-amber-400">
               Start Singing
             </a>
             <a href="#history" className="text-slate-300 hover:text-white">
@@ -219,18 +219,18 @@ function App() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-16 text-center sm:px-6 sm:py-24">
 
-        <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-700/20 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-emerald-700/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-4xl">
 
-          <div className="mb-6 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-5 py-2 text-sm text-violet-300">
+          <div className="mb-6 inline-block rounded-full border border-amber-400/30 bg-amber-400/10 px-5 py-2 text-sm text-amber-200">
             AI-Powered Singing Analysis
           </div>
 
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl md:text-7xl">
             Sing Freely.
             <br />
-            <span className="text-violet-400">
+            <span className="text-amber-300">
               Understand Your Voice.
             </span>
           </h1>
@@ -243,7 +243,7 @@ function App() {
 
           <button
             onClick={() => selectMode("free")}
-            className="mt-9 rounded-xl bg-violet-600 px-8 py-4 font-semibold shadow-lg shadow-violet-900/30 transition hover:bg-violet-500"
+            className="mt-9 rounded-xl bg-amber-500 px-8 py-4 font-semibold shadow-lg shadow-emerald-900/30 transition hover:bg-amber-400"
           >
             Get Started →
           </button>
@@ -330,13 +330,13 @@ function App() {
               onClick={() => selectMode("free")}
               className={`rounded-2xl border p-6 text-left transition ${
                 mode === "free"
-                  ? "border-violet-500 bg-violet-500/10"
-                  : "border-white/10 bg-slate-900 hover:border-violet-500/50"
+                  ? "border-amber-400 bg-amber-400/10"
+                  : "border-white/10 bg-slate-900 hover:border-amber-400/50"
               }`}
             >
               <div className="mb-3 text-3xl">🎤</div>
               <h3 className="text-lg font-semibold">
-                Free Singing Analysis
+                Vocal Analysis
               </h3>
               <p className="mt-2 text-sm text-slate-400">
                 Analyze your voice without a reference recording.
@@ -350,8 +350,8 @@ function App() {
               onClick={() => selectMode("compare")}
               className={`rounded-2xl border p-6 text-left transition ${
                 mode === "compare"
-                  ? "border-violet-500 bg-violet-500/10"
-                  : "border-white/10 bg-slate-900 hover:border-violet-500/50"
+                  ? "border-amber-400 bg-amber-400/10"
+                  : "border-white/10 bg-slate-900 hover:border-amber-400/50"
               }`}
             >
               <div className="mb-3 text-3xl">🎼</div>
@@ -390,7 +390,7 @@ function App() {
                 accept={ACCEPTED_AUDIO}
                 onChange={(e) => handleFile(e, "singing")}
                 disabled={isUploading}
-                className="block w-full rounded-xl border border-white/10 bg-slate-800 p-3 text-sm text-slate-300 sm:p-4 file:mr-4 file:rounded-lg file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-white"
+                className="block w-full rounded-xl border border-white/10 bg-slate-800 p-3 text-sm text-slate-300 sm:p-4 file:mr-4 file:rounded-lg file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:text-white"
               />
 
               {singingFile && (
@@ -411,7 +411,7 @@ function App() {
                   accept={ACCEPTED_AUDIO}
                   onChange={(e) => handleFile(e, "reference")}
                   disabled={isUploading}
-                  className="block w-full rounded-xl border border-white/10 bg-slate-800 p-3 text-sm text-slate-300 sm:p-4 file:mr-4 file:rounded-lg file:border-0 file:bg-violet-600 file:px-4 file:py-2 file:text-white"
+                  className="block w-full rounded-xl border border-white/10 bg-slate-800 p-3 text-sm text-slate-300 sm:p-4 file:mr-4 file:rounded-lg file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:text-white"
                 />
 
                 {referenceFile && (
@@ -425,7 +425,7 @@ function App() {
               onClick={checkFiles}
               disabled={isUploading}
               aria-busy={isUploading}
-              className="mt-8 w-full rounded-xl bg-violet-600 py-4 font-semibold transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-8 w-full rounded-xl bg-amber-500 py-4 font-semibold transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span className="inline-flex items-center justify-center gap-3">
                 {isUploading && (
@@ -448,7 +448,7 @@ function App() {
                 <button
                   type="button"
                   onClick={clearCurrentSelection}
-                  className="rounded-lg border border-white/20 px-4 py-2 text-sm text-slate-200 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+                  className="rounded-lg border border-white/20 px-4 py-2 text-sm text-slate-200 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
                   Clear selection
                 </button>
@@ -474,7 +474,7 @@ function App() {
                 className={`mt-5 rounded-lg border p-4 text-sm ${
                   isError
                     ? "border-red-500/30 bg-red-500/10 text-red-200"
-                    : "border-violet-500/20 bg-slate-800 text-slate-200"
+                    : "border-amber-400/20 bg-slate-800 text-slate-200"
                 }`}
               >
                 {message}
@@ -489,7 +489,7 @@ function App() {
     <button
       type="button"
       onClick={checkFiles}
-      className="mt-3 rounded-xl border border-violet-400/40 bg-violet-500/10 px-5 py-2.5 text-sm font-semibold text-violet-200 transition hover:bg-violet-500/20"
+      className="mt-3 rounded-xl border border-amber-300/40 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-100 transition hover:bg-amber-400/20"
     >
       Retry analysis with the same recording
     </button>
@@ -526,7 +526,7 @@ function App() {
                 <button
                   type="button"
                   onClick={exportResults}
-                  className="rounded-xl border border-violet-400/40 bg-violet-500/10 px-4 py-2.5 text-sm font-medium text-violet-200 transition hover:bg-violet-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+                  className="rounded-xl border border-amber-300/40 bg-amber-400/10 px-4 py-2.5 text-sm font-medium text-amber-100 transition hover:bg-amber-400/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
                   Download pitch results (.json) ↓
                 </button>

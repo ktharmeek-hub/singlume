@@ -1,8 +1,8 @@
 
 .rr-profile {
   min-height: 100vh;
-  background: #090e1d;
-  color: #f8fafc;
+  background: #101c1a;
+  color: #f4f0e7;
   font-family: Arial, sans-serif;
 }
 
@@ -26,14 +26,14 @@
 .rr-profile-header button {
   border: 0;
   background: transparent;
-  color: #c4b5fd;
+  color: #e0bf85;
   font-size: 15px;
   cursor: pointer;
 }
 
 .rr-profile-header span {
   font-weight: 800;
-  color: #c4b5fd;
+  color: #e0bf85;
 }
 
 .rr-profile-intro {
@@ -48,7 +48,7 @@
   display: grid;
   place-items: center;
   margin: 0 auto 18px;
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #c7a66b, #e0bf85);
   color: white;
   font-size: 30px;
   font-weight: 800;
@@ -60,13 +60,13 @@
 }
 
 .rr-profile-intro p {
-  color: #94a3b8;
+  color: #b9c9c1;
   line-height: 1.6;
 }
 
 .rr-profile-card {
-  background: #111a2d;
-  border: 1px solid #334155;
+  background: #18302a;
+  border: 1px solid #355047;
   border-radius: 18px;
   padding: 30px;
   margin-top: 22px;
@@ -85,7 +85,7 @@
 
 .rr-profile-info-grid span {
   display: block;
-  color: #94a3b8;
+  color: #b9c9c1;
   font-size: 13px;
   margin-bottom: 10px;
 }
@@ -112,14 +112,14 @@
   width: 100%;
   padding: 14px;
   border-radius: 10px;
-  border: 1px solid #334155;
-  background: #090e1d;
+  border: 1px solid #355047;
+  background: #101c1a;
   color: white;
   font-size: 15px;
 }
 
 .rr-profile-card input:focus {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid #c7a66b;
 }
 
 .rr-profile-card form > button {
@@ -127,7 +127,7 @@
   padding: 14px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #c7a66b, #e0bf85);
   color: white;
   font-weight: 700;
   font-size: 15px;
