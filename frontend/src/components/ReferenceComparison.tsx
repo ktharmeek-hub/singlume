@@ -71,7 +71,7 @@ export default function ReferenceComparison({ singing, reference }: Props) {
       feedback = `Your matched voiced sections are generally ${Math.abs(offset).toFixed(2)} semitones ${offset > 0 ? "higher" : "lower"} than the reference. If matching the reference key is your goal, practise the same phrase slowly in that key.`;
     } else if (metrics.meanPitchDifferenceSemitones > 1) {
       feedback =
-        "The overall key is fairly close, but some aligned voiced sections differ. Replay short phrases where the violet and cyan lines separate, and practise those phrases individually.";
+        "The overall key is fairly close, but some aligned voiced sections differ. Replay short phrases where the gold and teal lines separate, and practise those phrases individually.";
     } else {
       feedback =
         "The matched vocal pitch patterns appear close in this test. Try another recording of the same excerpt to check whether the pattern is consistent.";
@@ -88,9 +88,9 @@ export default function ReferenceComparison({ singing, reference }: Props) {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-violet-500/30 bg-slate-950 p-5">
+        <div className="rounded-xl border border-amber-400/30 bg-slate-950 p-5">
           <p className="text-sm text-slate-400">Your Singing — Median Pitch</p>
-          <p className="mt-2 text-2xl font-bold text-violet-400">
+          <p className="mt-2 text-2xl font-bold text-amber-300">
             {displayHz(singing.median_pitch_hz)}
           </p>
           <p className="mt-2 break-all text-xs text-slate-400">{singing.filename}</p>
@@ -127,7 +127,7 @@ export default function ReferenceComparison({ singing, reference }: Props) {
           </div>
           <div className="rounded-xl border border-white/10 bg-slate-950 p-5">
             <p className="text-sm text-slate-400">Matched Median Pitch Offset</p>
-            <p className="mt-2 text-2xl font-bold text-violet-300">
+            <p className="mt-2 text-2xl font-bold text-amber-200">
               {metrics.medianPitchOffsetSemitones > 0 ? "+" : ""}
               {metrics.medianPitchOffsetSemitones.toFixed(2)} semitones
             </p>
@@ -156,22 +156,22 @@ export default function ReferenceComparison({ singing, reference }: Props) {
       <div className="rounded-2xl border border-white/10 bg-slate-950 p-5 sm:p-6">
         <h4 className="text-xl font-semibold text-white">Aligned Pitch Contours</h4>
         <p className="mt-2 text-sm text-slate-400">
-          Violet: your singing. Cyan: reference. Gaps are silent or uncertain regions.
+          Gold: your singing. Teal: reference. Gaps are silent or uncertain regions.
         </p>
         <div className="mt-6 h-80 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
-              <CartesianGrid stroke="#334155" strokeDasharray="3 3" />
+              <CartesianGrid stroke="#355047" strokeDasharray="3 3" />
               <XAxis
                 dataKey="time"
-                stroke="#94a3b8"
+                stroke="#b9c9c1"
                 tickFormatter={(value: number) => `${value}s`}
               />
-              <YAxis stroke="#94a3b8" unit=" Hz" domain={["auto", "auto"]} />
+              <YAxis stroke="#b9c9c1" unit=" Hz" domain={["auto", "auto"]} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#0f172a",
-                  border: "1px solid #475569",
+                  backgroundColor: "#18302a",
+                  border: "1px solid #355047",
                   borderRadius: "10px",
                   color: "#fff",
                 }}
@@ -186,7 +186,7 @@ export default function ReferenceComparison({ singing, reference }: Props) {
                 type="linear"
                 dataKey="singingHz"
                 name="Your Singing"
-                stroke="#a78bfa"
+                stroke="#c7a66b"
                 strokeWidth={2}
                 dot={false}
                 connectNulls={false}
@@ -196,7 +196,7 @@ export default function ReferenceComparison({ singing, reference }: Props) {
                 type="linear"
                 dataKey="referenceHz"
                 name="Reference Vocal"
-                stroke="#22d3ee"
+                stroke="#56b6a5"
                 strokeWidth={2}
                 dot={false}
                 connectNulls={false}
@@ -210,8 +210,8 @@ export default function ReferenceComparison({ singing, reference }: Props) {
         </p>
       </div>
 
-      <div className="rounded-xl border border-violet-500/20 bg-violet-500/10 p-5">
-        <h4 className="font-semibold text-violet-300">Practice Insight</h4>
+      <div className="rounded-xl border border-amber-400/20 bg-amber-400/10 p-5">
+        <h4 className="font-semibold text-amber-200">Practice Insight</h4>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
           {feedback}
         </p>

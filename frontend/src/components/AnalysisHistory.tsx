@@ -110,7 +110,7 @@ Uploaded audio recordings are not stored in history.
             type="button"
             onClick={() => setManualRefresh((previous) => previous + 1)}
             disabled={loading}
-            className="rounded-lg border border-white/20 px-4 py-2 text-sm text-slate-200 transition hover:bg-white/10 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+            className="rounded-lg border border-white/20 px-4 py-2 text-sm text-slate-200 transition hover:bg-white/10 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
           >
             Refresh history
           </button>
@@ -134,7 +134,7 @@ Uploaded audio recordings are not stored in history.
               <div key={item.id} className="rounded-xl border border-white/10 bg-slate-900 p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium uppercase tracking-wide text-violet-300">
+                    <p className="text-xs font-medium uppercase tracking-wide text-amber-200">
                       {item.mode === "free" ? "Free singing" : "Reference comparison"}
                     </p>
                     <p className="mt-1 break-all font-medium text-white">{item.singing_filename}</p>
@@ -151,7 +151,7 @@ Uploaded audio recordings are not stored in history.
                       type="button"
                       onClick={() => void openEntry(item.id)}
                       disabled={loadingId !== null}
-                      className="rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+                      className="rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-400 disabled:opacity-50"
                     >
                       {loadingId === item.id ? "Loading..." : selected?.id === item.id ? "Close" : "View"}
                     </button>

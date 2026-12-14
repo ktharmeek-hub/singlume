@@ -78,7 +78,7 @@ export default function DashboardPage({
     <main className="rr-dashboard">
       <header className="rr-dashboard-header">
         <div className="rr-dashboard-brand">
-          RehearsalRadar <span>AI</span>
+          Sing<span>lume</span>
         </div>
 
         <div className="rr-dashboard-nav">

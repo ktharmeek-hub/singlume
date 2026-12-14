@@ -274,7 +274,7 @@ export default function SingingProgressTracker() {
                     y1="180"
                     x2="580"
                     y2="180"
-                    stroke="#475569"
+                    stroke="#355047"
                   />
 
                   {pitchPoints.length > 1 && (
@@ -283,7 +283,7 @@ export default function SingingProgressTracker() {
                         .map((point) => `${point.x},${point.y}`)
                         .join(' ')}
                       fill="none"
-                      stroke="#a78bfa"
+                      stroke="#c7a66b"
                       strokeWidth="3"
                       strokeLinejoin="round"
                       strokeLinecap="round"
@@ -317,7 +317,7 @@ export default function SingingProgressTracker() {
                         x={point.x}
                         y="204"
                         textAnchor="middle"
-                        fill="#94a3b8"
+                        fill="#b9c9c1"
                         fontSize="12"
                       >
                         {point.label}

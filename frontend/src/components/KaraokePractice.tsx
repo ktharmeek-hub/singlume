@@ -188,10 +188,10 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
     ? analysis.median_pitch_hz : null;
 
   return (
-    <div className="mt-7 rounded-2xl border border-violet-400/25 bg-gradient-to-br from-slate-900 to-violet-950/20 p-5 sm:p-7">
+    <div className="mt-7 rounded-2xl border border-amber-300/25 bg-gradient-to-br from-slate-900 to-emerald-950/20 p-5 sm:p-7">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">Sing along</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">Sing along</p>
           <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">Karaoke Practice Mode</h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
             Play your generated instrumental, sing into your microphone and record a practice take. Replay it and check your pitch with AI.
@@ -222,7 +222,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
               ● Recording {elapsed}s — Stop & review
             </button>
           ) : (
-            <button type="button" disabled={!canRecord || analyzing} onClick={() => void startTake()} className="mt-5 w-full rounded-xl bg-violet-600 px-4 py-3 font-semibold text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" disabled={!canRecord || analyzing} onClick={() => void startTake()} className="mt-5 w-full rounded-xl bg-amber-500 px-4 py-3 font-semibold text-white hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50">
               🎙 Start Singing & Recording
             </button>
           )}
@@ -237,8 +237,8 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
           <p className="text-sm font-semibold text-emerald-200">Your practice take is ready</p>
           <audio controls src={take.url} preload="metadata" className="mt-3 w-full" aria-label="Your recorded singing take" />
           <div className="mt-4 flex flex-wrap gap-3">
-            <a href={take.url} download={`rehearsalradar-practice.${take.extension}`} className="inline-flex rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/15">↓ Download your take</a>
-            <button type="button" onClick={analyzeTake} disabled={analyzing || recording} className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50">{analyzing ? "Analyzing…" : "Analyze My Pitch"}</button>
+            <a href={take.url} download={`singlume-practice.${take.extension}`} className="inline-flex rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/15">↓ Download your take</a>
+            <button type="button" onClick={analyzeTake} disabled={analyzing || recording} className="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-amber-400 disabled:opacity-50">{analyzing ? "Analyzing…" : "Analyze My Pitch"}</button>
           </div>
         </div>
       )}
@@ -249,7 +249,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
           <h4 className="text-lg font-semibold text-white">Practice analysis</h4>
           {median !== null && Number.isFinite(median) && median > 0 ? (
             <>
-              <p className="mt-2 text-sm text-slate-200">Detected median pitch: <strong className="text-violet-300">{median.toFixed(1)} Hz</strong></p>
+              <p className="mt-2 text-sm text-slate-200">Detected median pitch: <strong className="text-amber-200">{median.toFixed(1)} Hz</strong></p>
               <p className="mt-2 text-sm text-slate-400">This shows your approximate vocal pitch, not whether you sang the song correctly. For accurate note-by-note matching, compare short clean recordings of the same phrase in Reference Comparison.</p>
             </>
           ) : <p className="mt-2 text-sm text-amber-200">No reliable vocal pitch detected. Use headphones, reduce background noise, and retry with clear singing.</p>}

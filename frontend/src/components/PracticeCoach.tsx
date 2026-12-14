@@ -287,14 +287,14 @@ export default function PracticeCoach({ analysis, reference }: Props) {
       : "Try adjusting toward the target note";
 
   return (
-    <section id="practice-coach" className="mt-9 overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-slate-900 via-slate-900 to-violet-950/30 p-5 shadow-xl shadow-violet-950/20 sm:p-7">
+    <section id="practice-coach" className="mt-9 overflow-hidden rounded-3xl border border-amber-300/20 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-5 shadow-xl shadow-emerald-950/20 sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-300">Interactive Practice</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">Interactive Practice</p>
           <h3 className="mt-2 text-2xl font-bold text-white">Your Pitch Practice Coach</h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">Listen to a note, sing it back and get measured feedback. No training labels needed.</p>
         </div>
-        <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs text-violet-200">AI pitch checking</span>
+        <span className="rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-xs text-amber-100">AI pitch checking</span>
       </div>
 
       <div className="mb-6 rounded-2xl border border-slate-700/70 bg-slate-950/50 p-4">
@@ -308,13 +308,13 @@ export default function PracticeCoach({ analysis, reference }: Props) {
           <div className="mt-4 flex items-center justify-center gap-4">
             <button type="button" onClick={() => { setMidi((n) => Math.max(MIN_MIDI, n - 1)); setResult(null); }} disabled={midi <= MIN_MIDI || isRecording || isAnalyzing} aria-label="Lower target one semitone" className="rounded-xl border border-slate-600 px-4 py-3 text-xl hover:bg-slate-800 disabled:opacity-40">−</button>
             <div className="min-w-28 text-center">
-              <p className="text-4xl font-bold text-violet-300">{targetName}</p>
+              <p className="text-4xl font-bold text-amber-200">{targetName}</p>
               <p className="mt-1 text-sm text-slate-400">{targetHz.toFixed(1)} Hz</p>
             </div>
             <button type="button" onClick={() => { setMidi((n) => Math.min(MAX_MIDI, n + 1)); setResult(null); }} disabled={midi >= MAX_MIDI || isRecording || isAnalyzing} aria-label="Raise target one semitone" className="rounded-xl border border-slate-600 px-4 py-3 text-xl hover:bg-slate-800 disabled:opacity-40">+</button>
           </div>
           <p className="mt-3 text-center text-xs leading-relaxed text-slate-400">Starts near a typical detected pitch. Change it to any comfortable note.</p>
-          <button type="button" onClick={() => void playNote()} disabled={isPlaying || isRecording} className="mt-5 w-full rounded-xl border border-violet-400/60 bg-violet-500/15 px-4 py-3 font-semibold text-violet-100 hover:bg-violet-500/25 disabled:opacity-50">
+          <button type="button" onClick={() => void playNote()} disabled={isPlaying || isRecording} className="mt-5 w-full rounded-xl border border-amber-300/60 bg-amber-400/15 px-4 py-3 font-semibold text-amber-50 hover:bg-amber-400/25 disabled:opacity-50">
             {isPlaying ? "♫ Playing..." : "♫ Play Target Note (2 sec)"}
           </button>
         </div>
@@ -329,7 +329,7 @@ export default function PracticeCoach({ analysis, reference }: Props) {
           {isRecording ? (
             <button type="button" onClick={stopRecording} className="mt-5 w-full rounded-xl bg-rose-600 px-4 py-3 font-semibold text-white hover:bg-rose-500">● Recording... {remaining}s · Stop</button>
           ) : (
-            <button type="button" onClick={() => void recordNote()} disabled={!canRecord || isAnalyzing || isPlaying} className="mt-5 w-full rounded-xl bg-violet-600 px-4 py-3 font-semibold text-white hover:bg-violet-500 disabled:opacity-50">
+            <button type="button" onClick={() => void recordNote()} disabled={!canRecord || isAnalyzing || isPlaying} className="mt-5 w-full rounded-xl bg-amber-500 px-4 py-3 font-semibold text-white hover:bg-amber-400 disabled:opacity-50">
               {isAnalyzing ? "Analyzing your note..." : "🎙 Record My Note (5 sec)"}
             </button>
           )}
@@ -343,12 +343,12 @@ export default function PracticeCoach({ analysis, reference }: Props) {
 
       {result?.kind === "no_pitch" && <p role="alert" className="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100">{result.message}</p>}
       {successful && (
-        <div className="mt-5 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5" aria-live="polite">
+        <div className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 p-5" aria-live="polite">
           <p className="text-sm font-semibold text-white">Your practice result — {quality}</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div><p className="text-xs text-slate-400">Target</p><p className="mt-1 font-semibold text-slate-100">{successful.targetNote} · {successful.targetHz.toFixed(1)} Hz</p></div>
             <div><p className="text-xs text-slate-400">Detected median</p><p className="mt-1 font-semibold text-slate-100">{successful.detectedHz.toFixed(1)} Hz</p></div>
-            <div><p className="text-xs text-slate-400">Pitch difference</p><p className="mt-1 font-semibold text-violet-200">{Math.abs(successful.differenceCents)} cents {successful.differenceCents >= 0 ? "higher" : "lower"}</p></div>
+            <div><p className="text-xs text-slate-400">Pitch difference</p><p className="mt-1 font-semibold text-amber-100">{Math.abs(successful.differenceCents)} cents {successful.differenceCents >= 0 ? "higher" : "lower"}</p></div>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-slate-400">This measures the median pitch of a sustained note against your selected tone. It is not a singing-quality score; voice changes and vibrato may affect the estimate.</p>
         </div>

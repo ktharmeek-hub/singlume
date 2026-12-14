@@ -40,14 +40,14 @@ function TrackCard({ title, description, icon, url, downloadName, tone }: {
   icon: "music" | "mic";
   url: string;
   downloadName: string;
-  tone: "violet" | "cyan";
+  tone: "gold" | "cyan";
 }) {
-  const isViolet = tone === "violet";
+  const isGold = tone === "gold";
   return (
     <div className="min-w-0 rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-lg shadow-black/10 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${isViolet ? "bg-violet-500/15 text-violet-300" : "bg-cyan-400/10 text-cyan-300"}`}>
+          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${isGold ? "bg-amber-400/15 text-amber-200" : "bg-cyan-400/10 text-cyan-300"}`}>
             <Icon kind={icon} className="h-6 w-6" />
           </div>
           <div>
@@ -59,7 +59,7 @@ function TrackCard({ title, description, icon, url, downloadName, tone }: {
       <audio controls preload="none" src={url} className="w-full" aria-label={`${title} preview`}>
         Your browser does not support audio playback.
       </audio>
-      <a href={url} download={downloadName} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-violet-400/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400">
+      <a href={url} download={downloadName} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-amber-300/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
         <Icon kind="download" className="h-4 w-4" /> Download MP3
       </a>
     </div>
@@ -237,9 +237,9 @@ if (error) {
           title="Instrumental / Karaoke"
           description="Music backing track"
           icon="music"
-          tone="violet"
+          tone="gold"
           url={tracks.karaoke}
-          downloadName="rehearsalradar-karaoke.mp3"
+          downloadName="singlume-karaoke.mp3"
         />
 
         <TrackCard
@@ -248,7 +248,7 @@ if (error) {
           icon="mic"
           tone="cyan"
           url={tracks.vocals}
-          downloadName="rehearsalradar-vocals.mp3"
+          downloadName="singlume-vocals.mp3"
         />
       </div>
 
@@ -331,15 +331,15 @@ setResult(payload)
 
   return (
     <section id="karaoke-maker" aria-labelledby="karaoke-title" className="relative isolate scroll-mt-6 overflow-hidden border-y border-white/10 bg-slate-950/70 px-4 py-16 text-white sm:px-6 sm:py-20">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-56 h-96 w-96 rounded-full bg-violet-700/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-56 h-96 w-96 rounded-full bg-emerald-700/15 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-56 -left-32 h-96 w-96 rounded-full bg-cyan-700/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-violet-300">
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
               <Icon kind="wave" className="h-4 w-4" /> Audio tools / Vocal separation
             </p>
-            <h2 id="karaoke-title" className="text-3xl font-bold tracking-tight sm:text-4xl">AI Karaoke <span className="bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text text-transparent">Studio</span></h2>
+            <h2 id="karaoke-title" className="text-3xl font-bold tracking-tight sm:text-4xl">AI Karaoke <span className="bg-gradient-to-r from-amber-200 to-cyan-300 bg-clip-text text-transparent">Studio</span></h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
               Turn your music into two practice-ready tracks: an instrumental backing and isolated vocals. Upload music you own or have permission to process.
             </p>
@@ -352,29 +352,29 @@ setResult(payload)
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.8fr)]">
-          <form onSubmit={generate} className="min-w-0 rounded-3xl border border-violet-400/20 bg-gradient-to-br from-slate-900 to-slate-900/75 p-5 shadow-2xl shadow-black/20 sm:p-8">
+          <form onSubmit={generate} className="min-w-0 rounded-3xl border border-amber-300/20 bg-gradient-to-br from-slate-900 to-slate-900/75 p-5 shadow-2xl shadow-black/20 sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-lg font-semibold tracking-tight">Create your karaoke track</h3>
                 <p className="mt-1 text-sm text-slate-400">Select a song to get started.</p>
               </div>
-              <div className="rounded-xl border border-violet-400/15 bg-violet-500/10 p-3 text-violet-300"><Icon kind="upload" className="h-5 w-5" /></div>
+              <div className="rounded-xl border border-amber-300/15 bg-amber-400/10 p-3 text-amber-200"><Icon kind="upload" className="h-5 w-5" /></div>
             </div>
 
-            <label htmlFor={inputId} className={`group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed p-7 text-center transition sm:p-9 ${isProcessing ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-60" : "border-violet-400/40 bg-violet-500/[0.045] hover:border-violet-300/75 hover:bg-violet-500/[0.08]"}`}>
-              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/10 text-violet-300"><Icon kind={file ? "file" : "music"} className="h-7 w-7" /></span>
+            <label htmlFor={inputId} className={`group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed p-7 text-center transition sm:p-9 ${isProcessing ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-60" : "border-amber-300/40 bg-amber-400/[0.045] hover:border-amber-200/75 hover:bg-amber-400/[0.08]"}`}>
+              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-300/20 bg-amber-300/10 text-amber-200"><Icon kind={file ? "file" : "music"} className="h-7 w-7" /></span>
               <span className="max-w-full break-words text-base font-semibold text-white">{file ? shortName : "Choose an audio file"}</span>
               <span className="mt-2 text-xs leading-5 text-slate-400">{file ? `${fileSize} MB selected • click to change` : "MP3, WAV, M4A, FLAC, OGG • up to 50 MB, 8 minutes"}</span>
-              <span className="mt-4 rounded-lg border border-violet-400/25 bg-violet-500/15 px-4 py-2 text-sm font-medium text-violet-100 group-hover:bg-violet-500/25">{file ? "Change file" : "Browse files"}</span>
+              <span className="mt-4 rounded-lg border border-amber-300/25 bg-amber-400/15 px-4 py-2 text-sm font-medium text-amber-50 group-hover:bg-amber-400/25">{file ? "Change file" : "Browse files"}</span>
             </label>
-            <input id={inputId} ref={inputRef} type="file" accept=".mp3,.wav,.m4a,.flac,.ogg" onChange={onChoose} disabled={isProcessing} className="sr-only focus-visible:outline-2 focus-visible:outline-violet-400" />
+            <input id={inputId} ref={inputRef} type="file" accept=".mp3,.wav,.m4a,.flac,.ogg" onChange={onChoose} disabled={isProcessing} className="sr-only focus-visible:outline-2 focus-visible:outline-amber-300" />
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
               <span>Tip: Test with a 15–30 second song containing voice and music.</span>
               {file && !isProcessing && <button type="button" onClick={clearFile} className="font-semibold text-slate-300 underline decoration-white/30 underline-offset-4 hover:text-white">Remove file</button>}
             </div>
 
-            <button type="submit" disabled={!file || isProcessing} aria-busy={isProcessing} className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/25 transition hover:from-violet-500 hover:to-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={!file || isProcessing} aria-busy={isProcessing} className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/25 transition hover:from-amber-400 hover:to-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed disabled:opacity-50">
               {isProcessing ? <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" /> : <Icon kind="sparkles" className="h-5 w-5" />}
               {isProcessing ? "Separating vocals and instruments…" : "Generate karaoke"}
             </button>
@@ -387,7 +387,7 @@ setResult(payload)
             <div className="mt-7 space-y-7">
               {([ ["01", "Upload", "Choose a recording with singing and background music."], ["02", "Separate", "AI estimates the vocal and instrumental stems."], ["03", "Practice", "Preview or download both tracks as MP3."] ] as const).map(([number, title, description]) => (
                 <div key={number} className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-violet-300">{number}</div>
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-amber-200">{number}</div>
                   <div><h4 className="font-semibold text-white">{title}</h4><p className="mt-1 text-sm leading-6 text-slate-400">{description}</p></div>
                 </div>
               ))}

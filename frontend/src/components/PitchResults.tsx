@@ -46,9 +46,9 @@ export default function PitchResults({ result }: PitchResultsProps) {
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-violet-500/30 bg-slate-900 p-5">
+            <div className="rounded-xl border border-amber-400/30 bg-slate-900 p-5">
               <p className="text-sm text-slate-400">Median Pitch</p>
-              <p className="mt-2 text-2xl font-bold text-violet-400">
+              <p className="mt-2 text-2xl font-bold text-amber-300">
                 {formatPitch(result.median_pitch_hz)}
               </p>
             </div>
@@ -84,7 +84,7 @@ export default function PitchResults({ result }: PitchResultsProps) {
               <p className="text-sm text-slate-400">
                 Short-Window Pitch Variation
               </p>
-              <p className="mt-2 text-2xl font-bold text-violet-300">
+              <p className="mt-2 text-2xl font-bold text-amber-200">
                 {insights.medianLocalVariationCents === null
                   ? "Not available"
                   : `${insights.medianLocalVariationCents.toFixed(1)} cents`}
@@ -106,21 +106,21 @@ export default function PitchResults({ result }: PitchResultsProps) {
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <CartesianGrid stroke="#334155" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#355047" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="time"
-                    stroke="#94a3b8"
+                    stroke="#b9c9c1"
                     tickFormatter={(value: number) => `${value}s`}
                   />
                   <YAxis
-                    stroke="#94a3b8"
+                    stroke="#b9c9c1"
                     domain={["auto", "auto"]}
                     tickFormatter={(value: number) => `${value}`}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      border: "1px solid #475569",
+                      backgroundColor: "#18302a",
+                      border: "1px solid #355047",
                       borderRadius: "10px",
                       color: "#fff",
                     }}
@@ -134,7 +134,7 @@ export default function PitchResults({ result }: PitchResultsProps) {
                     type="linear"
                     dataKey="pitch_hz"
                     name="Vocal Pitch"
-                    stroke="#a78bfa"
+                    stroke="#c7a66b"
                     strokeWidth={2}
                     dot={false}
                     connectNulls={false}
@@ -148,8 +148,8 @@ export default function PitchResults({ result }: PitchResultsProps) {
             </p>
           </div>
 
-          <div className="rounded-xl border border-violet-500/20 bg-violet-500/10 p-5">
-            <h4 className="mb-3 text-lg font-semibold text-violet-300">
+          <div className="rounded-xl border border-amber-400/20 bg-amber-400/10 p-5">
+            <h4 className="mb-3 text-lg font-semibold text-amber-200">
               Practice Insights
             </h4>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-300">
