@@ -306,3 +306,82 @@
 .singlume-studio a:focus-visible {
   outline-color: #c7a66b;
 }
+
+
+/* ==========================================
+   SINGLUME KARAOKE STUDIO - FINAL THEME
+   ========================================== */
+
+/* Main karaoke section */
+.singlume-studio #karaoke {
+  background-color: #101c1a;
+  color: #f4f0e7;
+}
+
+/* Karaoke cards and panels */
+.singlume-studio .bg-slate-900\/75,
+.singlume-studio .bg-slate-900\/80,
+.singlume-studio .bg-slate-900\/50 {
+  background-color: #18302a;
+}
+
+/* Replace old dark blue gradient surfaces */
+.singlume-studio .from-slate-900,
+.singlume-studio .via-slate-900 {
+  --tw-gradient-from: #18302a;
+}
+
+.singlume-studio .to-slate-900\/75 {
+  --tw-gradient-to: rgba(24, 48, 42, 0.85);
+}
+
+/* Tailwind v4 gradient compatibility */
+.singlume-studio .bg-gradient-to-br.from-slate-900 {
+  background-image: linear-gradient(
+    135deg,
+    #18302a,
+    #203b33
+  );
+}
+
+/* Upload area */
+.singlume-studio .border-amber-300\/40,
+.singlume-studio .border-amber-300\/20,
+.singlume-studio .border-amber-300\/15 {
+  border-color: rgba(199, 166, 107, 0.45);
+}
+
+/* File selection area */
+.singlume-studio .bg-amber-400\/\[0\.045\],
+.singlume-studio .bg-amber-400\/\[0\.08\] {
+  background-color: rgba(199, 166, 107, 0.08);
+}
+
+/* Generate karaoke button */
+.singlume-studio button.bg-gradient-to-r.from-amber-500 {
+  background-image: none;
+  background-color: #c7a66b;
+  color: #101c1a;
+}
+
+.singlume-studio button.bg-gradient-to-r.from-amber-500:hover:not(:disabled) {
+  background-color: #e0bf85;
+}
+
+/* Disabled button state */
+.singlume-studio button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Card headings and descriptions */
+.singlume-studio .text-slate-100,
+.singlume-studio .text-slate-200 {
+  color: #f4f0e7;
+}
+
+.singlume-studio .text-slate-300,
+.singlume-studio .text-slate-400 {
+  color: #b9c9c1;
+}
+
