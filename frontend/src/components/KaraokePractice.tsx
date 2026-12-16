@@ -188,7 +188,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
     ? analysis.median_pitch_hz : null;
 
   return (
-    <div className="mt-7 rounded-2xl border border-amber-300/25 bg-gradient-to-br from-slate-900 to-emerald-950/20 p-5 sm:p-7">
+    <div className="mt-7 rounded-2xl border border-amber-300/25 bg-[linear-gradient(135deg,#18302a,#203b33)] p-5 sm:p-7">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">Sing along</p>
@@ -205,7 +205,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
       </div>
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
-        <div className="rounded-xl border border-white/10 bg-slate-950/60 p-4 sm:p-5">
+        <div className="rounded-xl border border-white/10 bg-[#101c1a] p-4 sm:p-5">
           <p className="text-sm font-semibold text-white">Backing track</p>
           <p className="mt-1 truncate text-xs text-slate-400" title={trackName}>{trackName} · {Math.round(durationSeconds)}s</p>
           <audio ref={playerRef} src={karaokeUrl} controls preload="metadata" className="mt-4 w-full" onEnded={() => { if (recorderRef.current?.state === "recording") stopTake(); }} aria-label="Karaoke instrumental backing track">
@@ -214,7 +214,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
           <p className="mt-3 text-xs text-slate-400">Move the playhead to a short phrase before starting. Recording stops at 60 seconds or when the track ends.</p>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-slate-950/60 p-4 sm:p-5">
+        <div className="rounded-xl border border-white/10 bg-[#101c1a] p-4 sm:p-5">
           <p className="text-sm font-semibold text-white">Record your singing</p>
           <p className="mt-1 text-xs text-slate-400">The microphone recording stays in this browser until you leave or download it.</p>
           {recording ? (
@@ -228,7 +228,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
           )}
           {!canRecord && <p className="mt-2 text-xs text-amber-200">Microphone recording needs localhost or HTTPS and a compatible browser. You can still upload a practice recording below.</p>}
           <label className="mt-4 block text-xs text-slate-400" htmlFor="karaoke-practice-upload">Already recorded a vocal take? Upload it for analysis:</label>
-          <input id="karaoke-practice-upload" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm" disabled={recording || analyzing} onChange={handleUpload} className="mt-2 w-full text-xs text-slate-200 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-white" />
+          <input id="karaoke-practice-upload" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm" disabled={recording || analyzing} onChange={handleUpload} className="mt-2 w-full text-xs text-slate-200 file:mr-3 file:rounded-lg file:border-0 file:bg-[#355047] file:px-3 file:py-2 file:text-white" />
         </div>
       </div>
 
@@ -242,10 +242,10 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
           </div>
         </div>
       )}
-      {message && <p role="status" className="mt-4 rounded-xl border border-white/10 bg-slate-950/50 p-3 text-sm text-slate-300">{message}</p>}
+      {message && <p role="status" className="mt-4 rounded-xl border border-white/10 bg-[#101c1a] p-3 text-sm text-slate-300">{message}</p>}
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-400/25 bg-red-400/10 p-3 text-sm text-red-200">{error}</p>}
       {analysis && (
-        <div className="mt-5 rounded-xl border border-white/10 bg-slate-950/60 p-5" aria-live="polite">
+        <div className="mt-5 rounded-xl border border-white/10 bg-[#101c1a] p-5" aria-live="polite">
           <h4 className="text-lg font-semibold text-white">Practice analysis</h4>
           {median !== null && Number.isFinite(median) && median > 0 ? (
             <>

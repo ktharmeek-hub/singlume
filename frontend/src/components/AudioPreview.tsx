@@ -20,7 +20,7 @@ export default function AudioPreview({ file, label }: AudioPreviewProps) {
   const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
 
   return (
-    <div className="mt-3 rounded-xl border border-emerald-500/20 bg-slate-800/80 p-4">
+    <div className="mt-3 rounded-xl border border-emerald-500/20 bg-[#203b33] p-4">
       <p className="break-all text-sm font-medium text-emerald-300">
         Selected: {file.name}
       </p>

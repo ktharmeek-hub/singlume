@@ -93,7 +93,7 @@ export default function AnalysisHistory({ refreshKey }: Props) {
   }
 
   return (
-    <section id="history" className="bg-slate-900/50 px-4 py-16 sm:px-6 sm:py-20">
+    <section id="history" className="bg-[#18302a] px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-4xl">
         <h2 className="text-center text-2xl font-bold sm:text-3xl">Analysis History</h2>
         <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-slate-400">
@@ -125,13 +125,13 @@ Uploaded audio recordings are not stored in history.
         {loading ? (
           <p role="status" className="mt-8 text-center text-slate-400">Loading saved analyses...</p>
         ) : items.length === 0 ? (
-          <p className="mt-8 rounded-2xl border border-white/10 bg-slate-900 p-7 text-center text-slate-400">
+          <p className="mt-8 rounded-2xl border border-white/10 bg-[#18302a] p-7 text-center text-slate-400">
             No saved analyses yet. Complete a singing analysis and it will appear here.
           </p>
         ) : (
           <div className="mt-8 space-y-3">
             {items.map((item) => (
-              <div key={item.id} className="rounded-xl border border-white/10 bg-slate-900 p-4 sm:p-5">
+              <div key={item.id} className="rounded-xl border border-white/10 bg-[#18302a] p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium uppercase tracking-wide text-amber-200">
