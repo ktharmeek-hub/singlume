@@ -44,7 +44,7 @@ function TrackCard({ title, description, icon, url, downloadName, tone }: {
 }) {
   const isGold = tone === "gold";
   return (
-    <div className="min-w-0 rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-lg shadow-black/10 sm:p-6">
+    <div className="min-w-0 rounded-2xl border border-white/10 bg-[#18302a] p-5 shadow-lg shadow-black/10 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${isGold ? "bg-amber-400/15 text-amber-200" : "bg-cyan-400/10 text-cyan-300"}`}>
@@ -330,7 +330,7 @@ setResult(payload)
   const fileSize = file ? (file.size / (1024 * 1024)).toFixed(1) : "0";
 
   return (
-    <section id="karaoke-maker" aria-labelledby="karaoke-title" className="relative isolate scroll-mt-6 overflow-hidden border-y border-white/10 bg-slate-950/70 px-4 py-16 text-white sm:px-6 sm:py-20">
+    <section id="karaoke-maker" aria-labelledby="karaoke-title" className="relative isolate scroll-mt-6 overflow-hidden border-y border-white/10 bg-[#101c1a] px-4 py-16 text-white sm:px-6 sm:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-56 h-96 w-96 rounded-full bg-emerald-700/15 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-56 -left-32 h-96 w-96 rounded-full bg-cyan-700/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl">
@@ -339,7 +339,7 @@ setResult(payload)
             <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
               <Icon kind="wave" className="h-4 w-4" /> Audio tools / Vocal separation
             </p>
-            <h2 id="karaoke-title" className="text-3xl font-bold tracking-tight sm:text-4xl">AI Karaoke <span className="bg-gradient-to-r from-amber-200 to-cyan-300 bg-clip-text text-transparent">Studio</span></h2>
+            <h2 id="karaoke-title" className="text-3xl font-bold tracking-tight sm:text-4xl">AI Karaoke <span className="text-[#c7a66b]">Studio</span></h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
               Turn your music into two practice-ready tracks: an instrumental backing and isolated vocals. Upload music you own or have permission to process.
             </p>
@@ -352,7 +352,7 @@ setResult(payload)
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.8fr)]">
-          <form onSubmit={generate} className="min-w-0 rounded-3xl border border-amber-300/20 bg-gradient-to-br from-slate-900 to-slate-900/75 p-5 shadow-2xl shadow-black/20 sm:p-8">
+          <form onSubmit={generate} className="min-w-0 rounded-3xl border border-amber-300/20 bg-[linear-gradient(135deg,#18302a,#203b33)] p-5 shadow-2xl shadow-black/20 sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-lg font-semibold tracking-tight">Create your karaoke track</h3>
@@ -382,7 +382,7 @@ setResult(payload)
             {error && <div role="alert" className="mt-4 rounded-xl border border-red-400/25 bg-red-400/10 p-4 text-sm leading-6 text-red-200">{error}</div>}
           </form>
 
-          <aside aria-label="Karaoke workflow" className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8">
+          <aside aria-label="Karaoke workflow" className="rounded-3xl border border-white/10 bg-[#18302a] p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">How it works</p>
             <div className="mt-7 space-y-7">
               {([ ["01", "Upload", "Choose a recording with singing and background music."], ["02", "Separate", "AI estimates the vocal and instrumental stems."], ["03", "Practice", "Preview or download both tracks as MP3."] ] as const).map(([number, title, description]) => (
@@ -399,7 +399,7 @@ setResult(payload)
         </div>
 
         {result && (
-          <div className="mt-8 rounded-3xl border border-emerald-400/15 bg-slate-900/40 p-5 sm:p-7">
+          <div className="mt-8 rounded-3xl border border-emerald-400/15 bg-[#18302a] p-5 sm:p-7">
             <div className="mb-6 flex flex-wrap items-center gap-3 text-sm">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300"><Icon kind="check" /></span>
               <div><p className="font-semibold text-emerald-200">Your tracks are ready</p><p className="mt-0.5 max-w-full break-words text-xs text-slate-400">{result.filename} · {Math.round(result.duration_seconds)} seconds</p></div>

@@ -287,7 +287,7 @@ export default function PracticeCoach({ analysis, reference }: Props) {
       : "Try adjusting toward the target note";
 
   return (
-    <section id="practice-coach" className="mt-9 overflow-hidden rounded-3xl border border-amber-300/20 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-5 shadow-xl shadow-emerald-950/20 sm:p-7">
+    <section id="practice-coach" className="mt-9 overflow-hidden rounded-3xl border border-amber-300/20 bg-[linear-gradient(135deg,#18302a,#203b33)] p-5 shadow-xl shadow-emerald-950/20 sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">Interactive Practice</p>
@@ -297,21 +297,21 @@ export default function PracticeCoach({ analysis, reference }: Props) {
         <span className="rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-xs text-amber-100">AI pitch checking</span>
       </div>
 
-      <div className="mb-6 rounded-2xl border border-slate-700/70 bg-slate-950/50 p-4">
+      <div className="mb-6 rounded-2xl border border-slate-700/70 bg-[#101c1a] p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Suggested next exercise</p>
         <p className="mt-2 text-sm leading-relaxed text-slate-200">{advice}</p>
       </div>
 
       <div className="grid gap-5 md:grid-cols-[1fr_1.1fr]">
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-950/60 p-5">
+        <div className="rounded-2xl border border-slate-700/80 bg-[#101c1a] p-5">
           <p className="text-sm font-medium text-slate-300">Choose your practice note</p>
           <div className="mt-4 flex items-center justify-center gap-4">
-            <button type="button" onClick={() => { setMidi((n) => Math.max(MIN_MIDI, n - 1)); setResult(null); }} disabled={midi <= MIN_MIDI || isRecording || isAnalyzing} aria-label="Lower target one semitone" className="rounded-xl border border-slate-600 px-4 py-3 text-xl hover:bg-slate-800 disabled:opacity-40">−</button>
+            <button type="button" onClick={() => { setMidi((n) => Math.max(MIN_MIDI, n - 1)); setResult(null); }} disabled={midi <= MIN_MIDI || isRecording || isAnalyzing} aria-label="Lower target one semitone" className="rounded-xl border border-[#527064] px-4 py-3 text-xl hover:bg-[#203b33] disabled:opacity-40">−</button>
             <div className="min-w-28 text-center">
               <p className="text-4xl font-bold text-amber-200">{targetName}</p>
               <p className="mt-1 text-sm text-slate-400">{targetHz.toFixed(1)} Hz</p>
             </div>
-            <button type="button" onClick={() => { setMidi((n) => Math.min(MAX_MIDI, n + 1)); setResult(null); }} disabled={midi >= MAX_MIDI || isRecording || isAnalyzing} aria-label="Raise target one semitone" className="rounded-xl border border-slate-600 px-4 py-3 text-xl hover:bg-slate-800 disabled:opacity-40">+</button>
+            <button type="button" onClick={() => { setMidi((n) => Math.min(MAX_MIDI, n + 1)); setResult(null); }} disabled={midi >= MAX_MIDI || isRecording || isAnalyzing} aria-label="Raise target one semitone" className="rounded-xl border border-[#527064] px-4 py-3 text-xl hover:bg-[#203b33] disabled:opacity-40">+</button>
           </div>
           <p className="mt-3 text-center text-xs leading-relaxed text-slate-400">Starts near a typical detected pitch. Change it to any comfortable note.</p>
           <button type="button" onClick={() => void playNote()} disabled={isPlaying || isRecording} className="mt-5 w-full rounded-xl border border-amber-300/60 bg-amber-400/15 px-4 py-3 font-semibold text-amber-50 hover:bg-amber-400/25 disabled:opacity-50">
@@ -319,7 +319,7 @@ export default function PracticeCoach({ analysis, reference }: Props) {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-950/60 p-5">
+        <div className="rounded-2xl border border-slate-700/80 bg-[#101c1a] p-5">
           <p className="text-sm font-medium text-slate-300">Sing the note and check your pitch</p>
           <ol className="mt-3 space-y-1 text-sm text-slate-400">
             <li>1. Play the reference tone.</li>
@@ -335,11 +335,11 @@ export default function PracticeCoach({ analysis, reference }: Props) {
           )}
           {!canRecord && <p className="mt-2 text-xs text-amber-200">Microphone recording requires localhost or HTTPS and a supported browser. Upload a file below instead.</p>}
           <label htmlFor="practice-note-upload" className="mt-4 block text-xs text-slate-400">Or upload an existing 4–8 second note recording</label>
-          <input id="practice-note-upload" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm" disabled={isRecording || isAnalyzing} onChange={handleUpload} className="mt-2 block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-white disabled:opacity-50" />
+          <input id="practice-note-upload" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm" disabled={isRecording || isAnalyzing} onChange={handleUpload} className="mt-2 block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-[#355047] file:px-3 file:py-2 file:text-white disabled:opacity-50" />
         </div>
       </div>
 
-      {message && <p role="status" className="mt-5 rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-sm text-slate-200">{message}</p>}
+      {message && <p role="status" className="mt-5 rounded-xl border border-[#355047] bg-[#101c1a] p-4 text-sm text-slate-200">{message}</p>}
 
       {result?.kind === "no_pitch" && <p role="alert" className="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100">{result.message}</p>}
       {successful && (
@@ -355,14 +355,14 @@ export default function PracticeCoach({ analysis, reference }: Props) {
       )}
 
       {attempts.length > 0 && (
-        <div className="mt-5 rounded-xl border border-slate-700/60 bg-slate-950/40 p-4">
+        <div className="mt-5 rounded-xl border border-slate-700/60 bg-[#101c1a] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-sm font-semibold text-slate-200">Recent note practice</h4>
             <span className="text-xs text-slate-400">Saved only in this browser</span>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {attempts.slice(0, 5).map((attempt, index) => (
-              <span key={`${attempt.at}-${index}`} className="rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-2 text-xs text-slate-200">{attempt.targetNote}: {Math.abs(attempt.differenceCents)}¢</span>
+              <span key={`${attempt.at}-${index}`} className="rounded-lg border border-[#355047] bg-[#203b33] px-3 py-2 text-xs text-slate-200">{attempt.targetNote}: {Math.abs(attempt.differenceCents)}¢</span>
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-500">Lower absolute pitch difference for repeated attempts on the same note can suggest better note matching, but it is not a full singing assessment.</p>
