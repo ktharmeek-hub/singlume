@@ -1,0 +1,16 @@
+.venv/
+.venv-karaoke/
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.log
+
+.env
+.env.*
+data/
+karaoke_jobs/
+.karaoke_models/
+
+.git/
+.pytest_cache/
