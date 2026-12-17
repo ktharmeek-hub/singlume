@@ -21,7 +21,15 @@ router = APIRouter(prefix="/karaoke", tags=["karaoke"])
 ROOT = Path(__file__).resolve().parent
 JOBS_DIR = ROOT / "karaoke_jobs"
 MODEL_DIR = ROOT / ".karaoke_models"
-SEPARATOR = ROOT / ".venv-karaoke" / "Scripts" / "audio-separator.exe"
+import os
+import shutil
+
+if os.name == "nt":
+    SEPARATOR = str(
+        ROOT / ".venv-karaoke" / "Scripts" / "audio-separator.exe"
+    )
+else:
+    SEPARATOR = shutil.which("audio-separator") or ""
 MODEL = "UVR-MDX-NET-Inst_HQ_3.onnx"
 ALLOWED = {".mp3", ".wav", ".m4a", ".flac", ".ogg"}
 MAX_BYTES = 50 * 1024 * 1024
@@ -118,7 +126,9 @@ async def generate_karaoke(
     file: UploadFile = File(...),
     user: dict = Depends(require_user),
 ):
-    if not SEPARATOR.is_file():
+    if not SEPARATOR or (
+    os.name == "nt" and not Path(SEPARATOR).is_file()
+):
         raise HTTPException(503, "Karaoke AI isn't installed. Set up backend/.venv-karaoke.")
     name = Path(file.filename or "song").name
     suffix = Path(name).suffix.lower()

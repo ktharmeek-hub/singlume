@@ -13,15 +13,18 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Singlume")
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://singlume.web.app",
     ],
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
 
 #app.include_router(history_router)
 
