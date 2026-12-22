@@ -179,7 +179,7 @@ export default function PracticeCoach({ analysis, reference }: Props) {
     if (!mountedRef.current) return;
     setIsAnalyzing(true);
     setResult(null);
-    setMessage("Analyzing your held note using the existing AI pitch detector...");
+    setMessage("Analyzing your note...");
     try {
       const recording = await analyzeAudio(file);
       const pitch = recording.median_pitch_hz;
@@ -333,7 +333,7 @@ export default function PracticeCoach({ analysis, reference }: Props) {
               {isAnalyzing ? "Analyzing your note..." : "🎙 Record My Note (5 sec)"}
             </button>
           )}
-          {!canRecord && <p className="mt-2 text-xs text-amber-200">Microphone recording requires localhost or HTTPS and a supported browser. Upload a file below instead.</p>}
+          {!canRecord && <p className="mt-2 text-xs text-amber-200">Microphone recording isn't available. You can upload a recording instead.</p>}
           <label htmlFor="practice-note-upload" className="mt-4 block text-xs text-slate-400">Or upload an existing 4–8 second note recording</label>
           <input id="practice-note-upload" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm" disabled={isRecording || isAnalyzing} onChange={handleUpload} className="mt-2 block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-[#355047] file:px-3 file:py-2 file:text-white disabled:opacity-50" />
         </div>

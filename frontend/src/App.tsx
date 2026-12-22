@@ -138,7 +138,7 @@ function App() {
     setIsUploading(true);
     setMessage(
       mode === "free"
-        ? "Analyzing your singing with AI... This may take a little while on CPU."
+        ? "Analyzing your singing... This may take a few moments."
         : "Analyzing your singing... The reference will be analyzed next."
     );
 
@@ -443,7 +443,7 @@ function App() {
             {(singingFile || referenceFile || analysisResult) && !isUploading && (
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-slate-400">
-                  Audio runs locally through your FastAPI server. Large files may take longer on CPU.
+                  Upload your recording to explore your pitch and singing performance. Longer recordings may take more time.
                 </p>
                 <button
                   type="button"

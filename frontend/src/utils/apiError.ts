@@ -52,7 +52,7 @@ export async function getApiErrorMessage(
 
     default:
       if (response.status >= 500) {
-        return 'Something went wrong on the server. Please try again.'
+        return 'Something went wrong. Please try again.'
       }
 
       return detail || `Request failed (HTTP ${response.status}).`
@@ -73,7 +73,7 @@ export function getFriendlyErrorMessage(
     }
 
     if (error instanceof TypeError) {
-      return 'Cannot connect to the server. Check your internet connection and make sure the backend is running.'
+      return "We're having trouble connecting. Please check your internet connection and try again."
     }
 
     return error.message

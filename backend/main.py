@@ -11,13 +11,20 @@ from auth import require_user
 from fastapi.middleware.cors import CORSMiddleware
 #from history import router as history_router
 
-app = FastAPI(title="Singlume")
+app = FastAPI(
+    title="Singlume",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
         "http://127.0.0.1:5173",
         "https://singlume.web.app",
     ],
@@ -289,8 +296,11 @@ from karaoke import router as karaoke_router
 app.include_router(karaoke_router)
 
 # Local-only human-reviewed ML dataset collection. Never expose unauthenticated online.
-from ml_feedback import router as ml_feedback_router
-app.include_router(
-    ml_feedback_router,
-    dependencies=[Depends(require_user)],
-)
+# ML training feedback is disabled by default in cloud deployments.
+# Authentication remains required when explicitly enabled.
+if os.getenv("ENABLE_ML_FEEDBACK", "false").lower() == "true":
+    from ml_feedback import router as ml_feedback_router
+    app.include_router(
+        ml_feedback_router,
+        dependencies=[Depends(require_user)],
+    )

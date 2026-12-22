@@ -5,6 +5,7 @@ Avoid exposing these unauthenticated endpoints directly on the public Internet.
 """
 
 import asyncio
+import logging
 import math
 import re
 import shutil
@@ -36,6 +37,10 @@ MAX_BYTES = 50 * 1024 * 1024
 MAX_DURATION_SECONDS = 8 * 60
 # Avoid two large CPU inference jobs running concurrently on a laptop.
 _separation_lock = asyncio.Lock()
+_request_lock = asyncio.Lock()
+_admission_lock = asyncio.Lock()
+_recent_attempts: dict[str, list[float]] = {}
+
 
 
 def _cleanup_old_jobs() -> None:
@@ -63,7 +68,7 @@ def _duration_seconds(audio_path: Path) -> float:
             raise ValueError("Invalid duration")
         return duration
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
-        raise HTTPException(400, "Cannot read audio. Check FFmpeg and file format.") from exc
+        raise HTTPException(400, "We couldn't read this audio file. Please try another supported file.") from exc
 
 
 def _separate(source: Path, output_dir: Path) -> None:
@@ -73,6 +78,8 @@ def _separate(source: Path, output_dir: Path) -> None:
         "--output_format", "MP3",
         "--output_dir", str(output_dir),
         "--model_file_dir", str(MODEL_DIR),
+        "--mdx_segment_size", "64",
+        "--mdx_batch_size", "1",
     ]
     try:
         result = subprocess.run(command, capture_output=True, text=True, timeout=1200)
@@ -129,19 +136,55 @@ async def generate_karaoke(
     if not SEPARATOR or (
     os.name == "nt" and not Path(SEPARATOR).is_file()
 ):
-        raise HTTPException(503, "Karaoke AI isn't installed. Set up backend/.venv-karaoke.")
+        raise HTTPException(503, "Karaoke creation is temporarily unavailable. Please try again later.")
     name = Path(file.filename or "song").name
     suffix = Path(name).suffix.lower()
     if suffix not in ALLOWED:
         raise HTTPException(400, "Upload MP3, WAV, M4A, FLAC or OGG audio.")
 
-    _cleanup_old_jobs()
-    job_id = uuid.uuid4().hex
-    job_dir = JOBS_DIR / job_id
-    job_dir.mkdir(parents=True, exist_ok=False)
-    source = job_dir / f"source{suffix}"
+    # Atomically check capacity and admit one authenticated request.
+    user_id = str(user["id"])
+
+    async with _admission_lock:
+        now = time.monotonic()
+        recent = [
+            t for t in _recent_attempts.get(user_id, [])
+            if now - t < 3600
+        ]
+
+        if len(recent) >= 3:
+            raise HTTPException(
+                status_code=429,
+                detail="You've reached the hourly karaoke limit. Please try again later.",
+            )
+
+        if _request_lock.locked():
+            raise HTTPException(
+                status_code=503,
+                detail="We're processing another song right now. Please try again shortly.",
+            )
+
+        await _request_lock.acquire()
+        _recent_attempts[user_id] = recent + [now]
+
+        if len(_recent_attempts) > 1000:
+            for key in list(_recent_attempts):
+                valid = [
+                    t for t in _recent_attempts[key]
+                    if now - t < 3600
+                ]
+                if valid:
+                    _recent_attempts[key] = valid
+                else:
+                    del _recent_attempts[key]
 
     try:
+        _cleanup_old_jobs()
+        job_id = uuid.uuid4().hex
+        job_dir = JOBS_DIR / job_id
+        job_dir.mkdir(parents=True, exist_ok=False)
+        source = job_dir / f"source{suffix}"
+
         # Store the verified owner's user ID.
         # This file remains private on the backend.
         (job_dir / ".owner").write_text(
@@ -173,12 +216,17 @@ async def generate_karaoke(
             "vocals_url": f"/karaoke/files/{job_id}/vocals",
         }
     except HTTPException:
-        shutil.rmtree(job_dir, ignore_errors=True)
+        shutil.rmtree(job_dir, ignore_errors=True) if 'job_dir' in locals() else None
         raise
     except Exception as exc:
-        shutil.rmtree(job_dir, ignore_errors=True)
-        raise HTTPException(500, str(exc)) from exc
+        shutil.rmtree(job_dir, ignore_errors=True) if 'job_dir' in locals() else None
+        logging.exception("Karaoke generation failed")
+        raise HTTPException(
+            status_code=500,
+            detail="We could not create your karaoke tracks. Please try again."
+        ) from exc
     finally:
+        _request_lock.release()
         await file.close()
 
 
