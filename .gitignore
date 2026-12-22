@@ -39,3 +39,6 @@ __pycache__/
 *.bak
 *.backup-*
 .firebase/
+
+# Local Karaoke AI test files
+backend/karaoke_test/

@@ -159,7 +159,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
       }
     } catch (cause) {
       if (mountedRef.current) {
-        setError(cause instanceof Error ? cause.message : "AI analysis failed. Check the FastAPI server.");
+        setError(cause instanceof Error ? cause.message : "We couldn't analyze your recording. Please try again.");
         setMessage("");
       }
     } finally {
@@ -226,7 +226,7 @@ export default function KaraokePractice({ karaokeUrl, trackName, durationSeconds
               🎙 Start Singing & Recording
             </button>
           )}
-          {!canRecord && <p className="mt-2 text-xs text-amber-200">Microphone recording needs localhost or HTTPS and a compatible browser. You can still upload a practice recording below.</p>}
+          {!canRecord && <p className="mt-2 text-xs text-amber-200">Microphone recording isn't available in this browser. You can upload a recording instead.</p>}
           <label className="mt-4 block text-xs text-slate-400" htmlFor="karaoke-practice-upload">Already recorded a vocal take? Upload it for analysis:</label>
           <input id="karaoke-practice-upload" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm" disabled={recording || analyzing} onChange={handleUpload} className="mt-2 w-full text-xs text-slate-200 file:mr-3 file:rounded-lg file:border-0 file:bg-[#355047] file:px-3 file:py-2 file:text-white" />
         </div>

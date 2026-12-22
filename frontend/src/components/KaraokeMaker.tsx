@@ -364,21 +364,21 @@ setResult(payload)
             <label htmlFor={inputId} className={`group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed p-7 text-center transition sm:p-9 ${isProcessing ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-60" : "border-amber-300/40 bg-amber-400/[0.045] hover:border-amber-200/75 hover:bg-amber-400/[0.08]"}`}>
               <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-300/20 bg-amber-300/10 text-amber-200"><Icon kind={file ? "file" : "music"} className="h-7 w-7" /></span>
               <span className="max-w-full break-words text-base font-semibold text-white">{file ? shortName : "Choose an audio file"}</span>
-              <span className="mt-2 text-xs leading-5 text-slate-400">{file ? `${fileSize} MB selected • click to change` : "MP3, WAV, M4A, FLAC, OGG • up to 50 MB, 8 minutes"}</span>
+              <span className="mt-2 text-xs leading-5 text-slate-400">{file ? `${fileSize} MB selected - click to change` : "MP3, WAV, M4A, FLAC, OGG - up to 50 MB, 8 minutes"}</span>
               <span className="mt-4 rounded-lg border border-amber-300/25 bg-amber-400/15 px-4 py-2 text-sm font-medium text-amber-50 group-hover:bg-amber-400/25">{file ? "Change file" : "Browse files"}</span>
             </label>
             <input id={inputId} ref={inputRef} type="file" accept=".mp3,.wav,.m4a,.flac,.ogg" onChange={onChoose} disabled={isProcessing} className="sr-only focus-visible:outline-2 focus-visible:outline-amber-300" />
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-              <span>Tip: Test with a 15–30 second song containing voice and music.</span>
+              <span>Choose any song within the 50 MB and 8-minute limits.</span>
               {file && !isProcessing && <button type="button" onClick={clearFile} className="font-semibold text-slate-300 underline decoration-white/30 underline-offset-4 hover:text-white">Remove file</button>}
             </div>
 
             <button type="submit" disabled={!file || isProcessing} aria-busy={isProcessing} className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/25 transition hover:from-amber-400 hover:to-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed disabled:opacity-50">
               {isProcessing ? <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" /> : <Icon kind="sparkles" className="h-5 w-5" />}
-              {isProcessing ? "Separating vocals and instruments…" : "Generate karaoke"}
+              {isProcessing ? "Creating your karaoke tracks..." : "Generate karaoke"}
             </button>
-            {isProcessing && <div role="status" className="mt-4 rounded-xl border border-amber-500/20 bg-amber-400/5 p-4 text-sm leading-6 text-amber-100">AI processing on your laptop. CPU separation may take several minutes; first use downloads the model. Keep both servers running.</div>}
+            {isProcessing && <div role="status" className="mt-4 rounded-xl border border-amber-500/20 bg-amber-400/5 p-4 text-sm leading-6 text-amber-100">Your audio is being processed. This may take a few minutes depending on the song length.</div>}
             {error && <div role="alert" className="mt-4 rounded-xl border border-red-400/25 bg-red-400/10 p-4 text-sm leading-6 text-red-200">{error}</div>}
           </form>
 
@@ -402,7 +402,7 @@ setResult(payload)
           <div className="mt-8 rounded-3xl border border-emerald-400/15 bg-[#18302a] p-5 sm:p-7">
             <div className="mb-6 flex flex-wrap items-center gap-3 text-sm">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300"><Icon kind="check" /></span>
-              <div><p className="font-semibold text-emerald-200">Your tracks are ready</p><p className="mt-0.5 max-w-full break-words text-xs text-slate-400">{result.filename} · {Math.round(result.duration_seconds)} seconds</p></div>
+              <div><p className="font-semibold text-emerald-200">Your tracks are ready</p><p className="mt-0.5 max-w-full break-words text-xs text-slate-400">{result.filename} - {Math.round(result.duration_seconds)} seconds</p></div>
             </div>
 
 <ProtectedKaraokeTracks
@@ -411,9 +411,7 @@ setResult(payload)
 />
 
 <p className="mt-5 text-xs leading-6 text-slate-400">
-  Generated files are stored on your local backend temporarily
-  (about 24 hours). New analyses use the current AI model;
-  existing files do not change automatically.
+  Your generated tracks are available for about 24 hours. Download them before they expire.
 </p>
 
           </div>

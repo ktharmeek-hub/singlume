@@ -1,6 +1,11 @@
 import { supabase } from './supabaseClient'
 import { getApiErrorMessage } from '../utils/apiError'
 
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  'http://127.0.0.1:8000'
+).replace(/\/$/, '')
+
 
 async function getAuthHeaders(): Promise<Record<string, string>> {
   const { data, error } = await supabase.auth.getSession()
@@ -33,13 +38,13 @@ export async function uploadAudio(file: File): Promise<UploadResponse> {
   const authHeaders = await getAuthHeaders()
 
   try {
-    response = await fetch("http://127.0.0.1:8000/upload", {
+    response = await fetch(`${API_BASE}/upload`, {
       method: "POST",
       headers: authHeaders,
       body: formData,
     });
   } catch {
-    throw new Error("Cannot connect to backend. Check if FastAPI is running.");
+    throw new Error("Unable to upload your audio right now. Please try again.");
   }
 
 
@@ -51,7 +56,7 @@ try {
   return (await response.json()) as UploadResponse
 } catch {
   throw new Error(
-    'The server returned an invalid upload response. Please try again.'
+    "We couldn't complete your upload. Please try again."
   )
 }
 
@@ -85,14 +90,14 @@ export async function analyzeAudio(
   const authHeaders = await getAuthHeaders()
 
   try {
-    response = await fetch("http://127.0.0.1:8000/analyze", {
+    response = await fetch(`${API_BASE}/analyze`, {
       method: "POST",
       headers: authHeaders,
       body: formData,
     });
   } catch {
     throw new Error(
-      "Cannot connect to AI backend. Check if FastAPI is running."
+      "Unable to analyze your audio right now. Please try again."
     );
   }
 
@@ -105,7 +110,7 @@ try {
   return (await response.json()) as AnalysisResponse
 } catch {
   throw new Error(
-    'The AI server returned an invalid analysis response. Please try again.'
+    "We couldn't complete your analysis. Please try again."
   )
 }
 

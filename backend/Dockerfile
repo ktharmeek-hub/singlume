@@ -11,6 +11,7 @@ WORKDIR /app/backend
 # Install audio processing dependencies
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+        build-essential \
         ffmpeg \
         libsndfile1 \
         libgomp1 && \
@@ -20,6 +21,7 @@ RUN apt-get update && \
 RUN python -m pip install --upgrade pip && \
     python -m pip install \
         torch==2.11.0 \
+        torchvision==0.26.0 \
         torchaudio==2.11.0 \
         --index-url https://download.pytorch.org/whl/cpu
 

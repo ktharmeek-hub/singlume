@@ -1,6 +1,8 @@
-
+if (-not (Test-Path ".dockerignore")) {
+@'
 .git/
 .firebase/
+.backups/
 
 frontend/
 node_modules/
@@ -29,3 +31,10 @@ ml/data/
 INSTALL.md
 INSTALL_README.txt
 SETUP_INSTRUCTIONS.txt
+'@ | Set-Content -Path ".dockerignore" -Encoding utf8
+
+Write-Host "Root .dockerignore created successfully"
+}
+else {
+Write-Host "Root .dockerignore already exists. No changes made."
+}

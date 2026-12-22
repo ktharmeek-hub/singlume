@@ -91,7 +91,7 @@ const response = await fetch(`${API_BASE}/ml-feedback`, {
       setStats({ total: result.total, label_0: result.label_0, label_1: result.label_1, target: 30 });
       setMessage("Training feedback saved locally. Thank you for reviewing this recording.");
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Cannot connect to FastAPI. Check that the backend is running.");
+      setError(cause instanceof Error ? cause.message : "Unable to complete your request. Please try again.");
     } finally {
       setSaving(false);
     }
